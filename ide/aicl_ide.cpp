@@ -82,7 +82,7 @@ static const Strings STR_ZH = {
     L"密钥请在系统环境变量中设置，IDE 与 .aicmodel 都不保存明文密钥。",
     L"保存配置", L"取消", L"配置已写入（经 aicl config set）：",
     L"读取现有配置失败（aicl config show），以下为默认值。",
-    L"AICL IDE 0.1.4\nAI-Native Universal Computing Language\n"
+    L"AICL IDE 0.1.5\nAI-Native Universal Computing Language\n"
     L".aijs 与 .aicl 是完全相同的源码格式：同语法、同编译器、同运行时，可直接重命名。\n"
     L"基础编程不需要 API Key；AI 后端经「运行 → 模型配置」设置。"
 };
@@ -112,7 +112,7 @@ static const Strings STR_EN = {
     L"Save configuration", L"Cancel",
     L"Configuration written (via aicl config set):",
     L"Could not read current config (aicl config show); defaults shown.",
-    L"AICL IDE 0.1.4\nAI-Native Universal Computing Language\n"
+    L"AICL IDE 0.1.5\nAI-Native Universal Computing Language\n"
     L".aijs and .aicl are the exact same source format: same syntax, "
     L"compiler and runtime; rename freely.\nBasic programming needs no API "
     L"key; configure AI backends under Run > Model configuration."
@@ -1075,8 +1075,8 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, LPWSTR cmdLine, int showCmd) {
             L"打印 \"你好，AICL！\"\r\n"
             L"计算 三加四乘五\r\n");
     }
-    appendOutput(std::wstring(L"AICL IDE 0.1.4 — ") + S()->equivNote +
-                 L"\r\n");
+    appendOutput(std::wstring(L"AICL IDE 0.1.5 — ") + S()->equivNote +
+                 L"\r\n填 Key: aiapi(api地址, sk-密钥, high)   改强度: think(max)  [low/high/max]\r\n");
 
     ACCEL accels[] = {
         {FCONTROL | FVIRTKEY, 'N', IDM_NEW},
