@@ -183,8 +183,10 @@ HttpResult httpCurl(const std::string& method, const std::string& url,
   cfg += "request = \"" + method + "\"\n";
   cfg += "header = \"Content-Type: application/json\"\n";
   if (!bearerKey.empty()) cfg += "header = \"Authorization: Bearer " + bearerKey + "\"\n";
-  if (method == "POST") cfg += "data-binary = \"@" + bodyFile + "\"\n";
-  cfg += "output = \"" + respFile + "\"\n";
+  // curl config treats backslash as escape: use forward slashes in paths
+  auto fwd = [](std::string p) { for (auto& c : p) if (c == '\\') c = '/'; return p; };
+  if (method == "POST") cfg += "data-binary = \"@" + fwd(bodyFile) + "\"\n";
+  cfg += "output = \"" + fwd(respFile) + "\"\n";
   cfg += "write-out = \"%{http_code}\"\n";
   cfg += "url = \"" + url + "\"\n";
   writeFileBytes(bodyFile, body);
