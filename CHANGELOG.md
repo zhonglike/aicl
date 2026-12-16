@@ -1,5 +1,10 @@
 # 更新日志 Changelog
 
+## 0.1.5 — 2026-12-16
+- 修复 Windows 上 curl 配置路径反斜杠被转义导致 AI 请求失败（用户实测报错）。
+- 启动提示行加入 aiapi/think 指令说明（REPL 与 IDE）。
+- 语法定版单括号：`aiapi(api地址, sk-密钥, high)`、`think(max)`（双括号写法仍兼容）。修复 REPL 里 think(max) 被误判为 AI 指令。
+
 ## 0.1.4 — 2026-12-16（待发布）
 - 版本对齐：核心 / IDE / 安装器 / npm 双包 / VSIX / 官网 / WinGet manifest 统一为 0.1.4（0.1.3 的 npm 包内二进制自报 0.1.2、GitHub 安装包与官网页脚停在 0.1.2，一并修正）。WinGet InstallerSha256 待 0.1.4 安装包构建后更新。
 
