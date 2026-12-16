@@ -23,3 +23,15 @@ aicl --intensity ULTRA run hello.aijs
 ```
 实现说明（MVP）：本地明文 HTTP 用自研 socket 客户端；HTTPS 走系统自带 curl（Win10+ curl.exe / Linux curl），请求体与密钥经 stdin 配置传入。无 curl 时双语报错。LOCAL_L 的具体引擎协议以实现与 [docs/AI/API_REFERENCE.md](docs/AI/API_REFERENCE.md) 为准，未接真实引擎前标 PARTIAL/NOT VERIFIED。
 路由：LOW/MEDIUM 且 LOCAL_O 已配置时本地优先（Token Economy）。失败/未配置：双语友好错误，程序可用 TRY/CATCH 捕获。AI 输出恒标「AI 推测·未验证」。
+
+## 程序内填 Key：AIAPI 与 think
+
+```aicl
+AIAPI((https://api.deepseek.com), sk-你的密钥, high)
+think((max))
+LET ans = ASK "用一句话解释重力"
+```
+
+- `AIAPI((地址), 密钥, 强度[, 模型])`：地址、密钥、强度都可不加引号；密钥仅存内存、不写入配置文件。强度 low/medium/high/ultra/max。
+- `think((max))`：单独修改思考强度，之后所有 AI 指令生效。
+- CLI REPL 中 Shift+Enter 换行不执行，Enter 提交。
