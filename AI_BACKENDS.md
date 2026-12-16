@@ -27,11 +27,11 @@ aicl --intensity ULTRA run hello.aijs
 ## 程序内填 Key：AIAPI 与 think
 
 ```aicl
-AIAPI((https://api.deepseek.com), sk-你的密钥, high)
-think((max))
+aiapi(https://api.deepseek.com, sk-你的密钥, high)
+think(max)
 LET ans = ASK "用一句话解释重力"
 ```
 
-- `AIAPI((地址), 密钥, 强度[, 模型])`：地址、密钥、强度都可不加引号；密钥仅存内存、不写入配置文件。强度 low/medium/high/ultra/max。
-- `think((max))`：单独修改思考强度，之后所有 AI 指令生效。
+- `aiapi(api地址, sk-密钥, high)`：地址、密钥、强度都可不加引号；密钥仅存内存、不写入配置文件。强度 low/medium/high/ultra/max。
+- `think(max)`：单独修改思考强度，之后所有 AI 指令生效。
 - CLI REPL 中 Shift+Enter 换行不执行，Enter 提交。
