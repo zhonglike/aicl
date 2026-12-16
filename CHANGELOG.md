@@ -1,5 +1,11 @@
 # 更新日志 Changelog
 
+## 0.1.4 — 2026-12-16（待发布）
+- 版本对齐：核心 / IDE / 安装器 / npm 双包 / VSIX / 官网 / WinGet manifest 统一为 0.1.4（0.1.3 的 npm 包内二进制自报 0.1.2、GitHub 安装包与官网页脚停在 0.1.2，一并修正）。WinGet InstallerSha256 待 0.1.4 安装包构建后更新。
+
+## 0.1.3 — 2026-12-16
+- npm 双包（@zhonglike/aicl / @zhonglike/aicl-cli）内含 Windows IDE（AICL-IDE-win32-x64.exe），新增 `aicl-ide` 命令打开 IDE；官网置顶说明同步。注：包内二进制版本号当时未同步（自报 0.1.2），0.1.4 修正。
+
 ## 0.1.2 — 2026-12-16
 - 新增 AICL 文件图标（assets/aicl.ico，多尺寸）：嵌入 IDE / aicl.exe / 安装器，.aijs 与 .aicl 双击用同一图标、同一 ProgID 在 IDE 打开；右键「Run with AICL」保留。
 - 官网下载页置顶 npm 安装与可复制 Markdown 文本框。
