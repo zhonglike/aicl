@@ -1,6 +1,6 @@
 {
   "name": "@zhonglike/aicl-cli",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "AICL CLI — AI-Native Universal Computing Language command line (.aijs/.aicl identical source format).",
   "bin": {
     "aicl": "bin/aicl.js",
