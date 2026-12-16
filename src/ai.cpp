@@ -326,7 +326,7 @@ AiAnswer callBackend(const AiConfig& cfg, const std::string& backend, const std:
     std::string key;
     if (backend == "API") {
       const char* k = std::getenv(cfg.apiKeyEnv.c_str());
-      key = k ? k : "";
+      key = (g_rt && !g_rt->apiKey.empty()) ? g_rt->apiKey : (k ? k : "");
       if (key.empty())
         fail("E_AI_KEY", "未找到 API Key：请设置环境变量 " + cfg.apiKeyEnv +
              "（密钥不存入配置文件）。基础语言功能不需要 Key。",
@@ -501,6 +501,8 @@ int estimateTokens(const std::string& text) {
 Value aiInstruction(const std::string& kind, const std::string& prompt,
                     const std::string& intensityIn, const std::string& backendIn, int line) {
   AiConfig cfg = loadConfig();
+  if (g_rt && !g_rt->apiBase.empty()) cfg.apiBase = g_rt->apiBase;
+  if (g_rt && !g_rt->model.empty()) cfg.model = g_rt->model;
   std::string intensity = !intensityIn.empty() ? intensityIn
                           : (g_rt && !g_rt->intensity.empty() ? g_rt->intensity : cfg.intensity);
   if (intensity.empty()) intensity = "HIGH";
@@ -510,7 +512,7 @@ Value aiInstruction(const std::string& kind, const std::string& prompt,
   // Local-first fallback: API chosen but no key, LOCAL_O configured -> use local.
   if (backend == "API" && backendIn.empty()) {
     const char* k = std::getenv(cfg.apiKeyEnv.c_str());
-    if ((!k || !*k) && !cfg.localOBase.empty() && cfg.backend == "LOCAL_O")
+    if ((!k || !*k) && !(g_rt && !g_rt->apiKey.empty()) && !cfg.localOBase.empty() && cfg.backend == "LOCAL_O")
       backend = "LOCAL_O";
   }
   std::string lang = g_rt ? g_rt->lang : "zh";
