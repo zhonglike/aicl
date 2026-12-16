@@ -1,0 +1,59 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "AICL",
+  "scopeName": "source.aicl",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#functions"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.aicl",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.line.number-sign.aicl",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.aicl",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.aicl",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.aicl",
+      "match": "\\b[0-9]+(\\.[0-9]+)?\\b"
+    },
+    "keywords": {
+      "name": "keyword.control.aicl",
+      "match": "\\b(PRINT|INT|FLOAT|TEXT|BOOL|LET|CONST|IF|ELSE|WHILE|FOR|FROM|TO|STEP|IN|BREAK|CONTINUE|FUNCTION|RETURN|MODULE|IMPORT|EXPORT|AS|TRY|CATCH|THROW|OPERATOR|PARALLEL|TRUE|FALSE|AND|OR|NOT|NETWORK|ON|OFF|GET|POST|DOWNLOAD|SEARCH|THINK|ASK|SOLVE|PROVE|VERIFY|OPTIMIZE|DISCOVER|BREAKTHROUGH|INTENSITY|BACKEND|LOW|MEDIUM|HIGH|ULTRA|MAX|API|LOCAL_O|LOCAL_L|打印|显示|如果|否则|当|函数|返回|变量|常量|导入|导出|尝试|捕获|真|假|且|或|非|计算|求值)\\b"
+    },
+    "functions": {
+      "name": "entity.name.function.aicl",
+      "match": "[A-Za-z_\\u4e00-\\u9fff][A-Za-z0-9_\\u4e00-\\u9fff]*(?=\\s*\\()"
+    }
+  }
+}

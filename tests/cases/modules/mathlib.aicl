@@ -1,0 +1,3 @@
+EXPORT FUNCTION add(a, b) { RETURN a + b }
+EXPORT CONST VERSION = "1.0"
+FUNCTION hidden() { RETURN "secret" }

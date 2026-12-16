@@ -1,0 +1,63 @@
+{
+  "Print": {
+    "prefix": "print",
+    "body": [
+      "PRINT $1"
+    ],
+    "description": "PRINT statement"
+  },
+  "Function": {
+    "prefix": "function",
+    "body": [
+      "FUNCTION ${1:name}(${2:args}) {",
+      "\tRETURN $3",
+      "}"
+    ],
+    "description": "Function definition"
+  },
+  "If Else": {
+    "prefix": "if",
+    "body": [
+      "IF ${1:cond} {",
+      "\t$2",
+      "} ELSE {",
+      "\t$3",
+      "}"
+    ],
+    "description": "IF/ELSE"
+  },
+  "For Loop": {
+    "prefix": "for",
+    "body": [
+      "FOR ${1:i} FROM ${2:1} TO ${3:10} {",
+      "\tPRINT ${1:i}",
+      "}"
+    ],
+    "description": "FOR FROM..TO"
+  },
+  "Try Catch": {
+    "prefix": "try",
+    "body": [
+      "TRY {",
+      "\t$1",
+      "} CATCH e {",
+      "\tPRINT e",
+      "}"
+    ],
+    "description": "TRY/CATCH"
+  },
+  "Ask AI": {
+    "prefix": "ask",
+    "body": [
+      "LET ${1:ans} = ASK \"$2\""
+    ],
+    "description": "ASK AI (default HIGH)"
+  },
+  "Import Module": {
+    "prefix": "import",
+    "body": [
+      "IMPORT \"${1:module.aicl}\" AS ${2:m}"
+    ],
+    "description": "IMPORT (.aijs/.aicl equivalent)"
+  }
+}

@@ -1,0 +1,14 @@
+TRY {
+  THROW "出错了"
+} CATCH e {
+  PRINT "捕获:", e
+}
+TRY {
+  LET x = 1 / 0
+} CATCH e {
+  PRINT "捕获错误:", e.code
+}
+OPERATOR "%%" (a, b) { RETURN a * 100 + b }
+PRINT 3 %% 4
+CONST LIMIT = 10
+PRINT LIMIT

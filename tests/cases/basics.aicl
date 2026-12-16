@@ -1,0 +1,21 @@
+# control flow, functions, arrays, objects
+FUNCTION fib(n) {
+  IF n < 2 { RETURN n }
+  RETURN fib(n - 1) + fib(n - 2)
+}
+PRINT fib(15)
+LET total = 0
+FOR i FROM 1 TO 100 { total += i }
+PRINT total
+LET nums = [5, 3, 8, 1]
+PRINT sort(nums), nums.length, nums[-1]
+LET person = {name: "小明", age: 18}
+person.age = 19
+PRINT person.name, person.age
+FOR n IN [1, 2, 3] { PRINT n * n }
+LET i = 0
+WHILE i < 3 { i += 1 }
+PRINT i
+PRINT 7 / 2, 7 % 3, 2 ^ 10, "ab" * 3
+PRINT TRUE AND FALSE, TRUE OR FALSE, NOT FALSE
+PRINT 1 < 2 ? "yes" : "no"

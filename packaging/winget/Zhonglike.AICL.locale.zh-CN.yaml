@@ -1,0 +1,10 @@
+PackageIdentifier: Zhonglike.AICL
+PackageVersion: 0.1.1
+PackageLocale: zh-CN
+Publisher: zhonglike
+PackageName: AICL
+ShortDescription: AI-Native Universal Computing Language (.aijs/.aicl identical source format)
+Description: AICL IDE, compiler and runtime. Write .aijs or .aicl files, run programs, call AI backends, do scientific computing, pack standalone executables.
+PackageUrl: https://zhonglike.tech/aicl
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

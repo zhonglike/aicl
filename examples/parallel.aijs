@@ -1,0 +1,8 @@
+# 并行计算
+FUNCTION square(n) { RETURN n * n }
+LET nums = [1, 2, 3, 4, 5, 6, 7, 8]
+LET squares = parallel_map(nums, square)
+PRINT "squares =", squares
+PARALLEL FOR i FROM 1 TO 4 {
+    PRINT "parallel task", i
+}

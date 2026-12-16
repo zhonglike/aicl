@@ -1,0 +1,10 @@
+# regression: type words as conversion calls / names, MODULE exports
+PRINT int("42") + 1, float("2.5") * 2, str(100) + "分", bool(1)
+LET text = "变量名可以用 text"
+PRINT text
+MODULE Math2 {
+    EXPORT LET two = 2
+    EXPORT FUNCTION triple(n) { RETURN n * 3 }
+}
+PRINT Math2.two, Math2.triple(14)
+TRY { PRINT int("abc") } CATCH e { PRINT "转换失败:", e.code }

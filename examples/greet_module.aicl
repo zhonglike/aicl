@@ -1,0 +1,5 @@
+# 被导入模块（.aicl）；主文件是 .aijs，混合导入完全等价
+EXPORT FUNCTION greet(name) {
+    RETURN "你好, " + name + "！"
+}
+EXPORT LET version = "0.1.0"

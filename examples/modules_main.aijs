@@ -1,0 +1,4 @@
+# 模块混合导入：.aijs 主文件导入 .aicl 模块（反之亦然，完全等价）
+IMPORT "greet_module.aicl" AS greet
+PRINT greet.greet("AICL")
+PRINT "module version:", greet.version

@@ -1,0 +1,7 @@
+# 文件读写
+LET path = "aicl_example_output.txt"
+write_file(path, "AICL 文件读写示例\n第二行\n")
+PRINT "exists:", file_exists(path)
+PRINT read_file(path)
+append_file(path, "追加一行\n")
+PRINT read_file(path)

@@ -1,0 +1,12 @@
+# AICL
+*.aicb
+*.aiclog
+aicl_example_output.txt
+build/
+dist/*
+!dist/aicl-vscode.vsix
+packaging/npm/binaries/
+.aicl/
+__pycache__/
+*.exe
+!examples/*.exe

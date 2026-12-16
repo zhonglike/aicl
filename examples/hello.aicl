@@ -1,0 +1,4 @@
+# AICL 示例：hello（.aijs 与 .aicl 内容相同、完全等价，可直接重命名）
+PRINT "你好，AICL！"
+INT answer = 40 + 2
+PRINT "answer =", answer

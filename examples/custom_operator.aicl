@@ -1,0 +1,4 @@
+# 自定义运算符
+OPERATOR "<=>" (a, b) { RETURN a - b }
+PRINT "5 <=> 3 =", 5 <=> 3
+PRINT "3 <=> 5 =", 3 <=> 5

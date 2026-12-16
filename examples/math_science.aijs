@@ -1,0 +1,9 @@
+# 基础数学与科学计算（精确/数值结果区分见 SCIENCE_ENGINE.md）
+PRINT "sqrt(2) =", sqrt(2)
+PRINT "PI =", PI, " E =", E
+PRINT "sin(PI/2) =", sin(PI / 2)
+LET data = [2, 4, 4, 4, 5, 5, 7, 9]
+PRINT "sum =", sum(data), " mean =", mean(data)
+PRINT "median =", median(data), " stdev =", stdev(data)
+PRINT "max =", max(data), " min =", min(data)
+= 3^2 + 4^2

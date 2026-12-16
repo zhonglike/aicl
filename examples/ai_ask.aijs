@@ -1,0 +1,10 @@
+# AI 指令示例：默认强度 HIGH。
+# 未配置后端/Key 时会友好报错并被捕获，基础功能不受影响。
+# 配置方法见 AI_BACKENDS.md（密钥只走环境变量 AICL_API_KEY）。
+TRY {
+    LET ans = ASK "用一句话解释什么是重力"
+    PRINT "AI 回答（AI 推测·未验证）:", ans
+} CATCH e {
+    PRINT "AI 未配置或调用失败（这是预期内的友好报错）:", e
+    PRINT "请按 AI_BACKENDS.md 配置 API 或 LOCAL_O 后重试。"
+}

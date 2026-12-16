@@ -1,0 +1,12 @@
+# 错误处理 TRY/CATCH/THROW
+FUNCTION divide(a, b) {
+    IF b == 0 { THROW "除数不能为零" }
+    RETURN a / b
+}
+TRY {
+    PRINT divide(10, 2)
+    PRINT divide(1, 0)
+} CATCH e {
+    PRINT "捕获错误:", e
+}
+PRINT "程序继续运行"

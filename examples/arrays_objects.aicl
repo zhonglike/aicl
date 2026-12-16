@@ -1,0 +1,9 @@
+# 数组与对象
+LET scores = [88, 92, 79, 95]
+push(scores, 85)
+PRINT "count =", len(scores), " first =", scores[0]
+FOR s IN scores { PRINT "score:", s }
+LET person = {name: "AICL", "age": 1}
+person.name = "AICL 语言"
+PRINT person.name, person["age"], keys(person)
+PRINT "contains 92:", contains(scores, 92)

@@ -1,0 +1,7 @@
+FUNCTION double_it(x) { RETURN x * 2 }
+PRINT parallel_map([1, 2, 3, 4], double_it)
+LET results = [0, 0, 0, 0]
+PARALLEL FOR i FROM 1 TO 4 {
+  PRINT "parallel", i
+}
+PRINT "done"

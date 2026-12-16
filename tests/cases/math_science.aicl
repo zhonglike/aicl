@@ -1,0 +1,11 @@
+PRINT sqrt(144), abs(-5), floor(3.7), ceil(3.2), round(3.14159, 2)
+PRINT mean([1, 2, 3, 4]), median([3, 1, 2]), sum([1, 2, 3])
+FUNCTION square(x) { RETURN x * x }
+PRINT round(derivative(square, 3), 4)
+PRINT round(integrate(square, 0, 1), 4)
+PRINT mat_mul([[1, 2], [3, 4]], [[5, 6], [7, 8]])
+PRINT det([[1, 2], [3, 4]])
+PRINT solve_linear([[2, 1], [1, 3]], [5, 10])
+PRINT molar_mass("H2O")
+PRINT balance_equation("H2 + O2 -> H2O")
+PRINT kinetic_energy(2, 3)

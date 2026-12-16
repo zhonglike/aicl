@@ -1,0 +1,7 @@
+PRINT "Hello, AICL!"
+打印 "你好，AICL！"
+INT x = 6
+FLOAT pi = 3.14
+TEXT name = "AICL"
+BOOL ok = TRUE
+PRINT x * 7, pi, name, ok

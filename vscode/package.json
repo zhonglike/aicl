@@ -1,0 +1,103 @@
+{
+  "name": "aicl-vscode",
+  "displayName": "AICL Language",
+  "description": "AICL (AI-Native Universal Computing Language): .aijs and .aicl are the identical source format — same grammar, highlighting, completion and diagnostics.",
+  "version": "0.1.1",
+  "publisher": "zhonglike",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:aicl"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "aicl",
+        "aliases": [
+          "AICL",
+          "aicl"
+        ],
+        "extensions": [
+          ".aijs",
+          ".aicl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "aicl",
+        "scopeName": "source.aicl",
+        "path": "./grammars/aicl.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "aicl",
+        "path": "./snippets/aicl.json"
+      }
+    ],
+    "configuration": {
+      "title": "AICL",
+      "properties": {
+        "aicl.compilerPath": {
+          "type": "string",
+          "default": "aicl",
+          "description": "Path to the aicl compiler/runtime executable (aicl.exe on Windows)."
+        },
+        "aicl.lang": {
+          "type": "string",
+          "enum": [
+            "zh",
+            "en"
+          ],
+          "default": "zh",
+          "description": "Language for diagnostics (zh/en)."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "aicl.runFile",
+        "title": "AICL: Run Current File"
+      },
+      {
+        "command": "aicl.checkFile",
+        "title": "AICL: Check Current File"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "aicl",
+        "label": "AICL",
+        "program": "./extension.js",
+        "languages": [
+          "aicl"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Program .aijs/.aicl file to run."
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "aicl",
+            "request": "launch",
+            "name": "Run AICL file",
+            "program": "${file}"
+          }
+        ]
+      }
+    ]
+  }
+}

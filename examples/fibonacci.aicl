@@ -1,0 +1,8 @@
+# 斐波那契：函数 + 循环
+FUNCTION fib(n) {
+    IF n < 2 { RETURN n }
+    RETURN fib(n - 1) + fib(n - 2)
+}
+FOR i FROM 0 TO 10 {
+    PRINT "fib(", i, ") =", fib(i)
+}

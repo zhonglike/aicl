@@ -1,0 +1,19 @@
+# 更新日志 Changelog
+
+## 0.1.1 — 2026-12-16
+- 修复 IDE 语法高亮串色（RichEdit 换行字符计数漂移），打字颜色重置、高亮刷新加快。
+- IDE「运行」改单独控制台窗口运行（输出与退出码保留，支持交互输入）；检查/编译/打包仍在输出面板。
+- 安装器升级前自动关闭正在运行的旧 IDE，避免文件锁定替换失败。
+- 修复 `int()/float()/str()/bool()` 转换调用被当类型声明、`LET text` 变量名、`MODULE` 命名空间导出变量为 NULL；NETWORK 请求超时收紧到 60 秒。
+- 新增《AICL 入门到精通》教程（docs/TUTORIAL.md，17 章，55 个代码块实跑验证）。
+- 测试套件 47/47。许可证 MIT。发布 GitHub / npm @zhonglike/aicl / 官网 zhonglike.tech/aicl。
+
+## 0.1.0 — 2026-12-16（Windows MVP）
+- 立项：独立 AI 原生通用编程语言 AICL，规格落盘 SPEC.md。
+- .aijs/.aicl 完全等价源码格式（最高优先级）+ 等价性回归测试要求。
+- C++20 自研 Lexer/Parser/AST/语义/IR 字节码/VM/运行时/标准库（MVP 子集，见 SYNTAX.md）。
+- 中英文关键字与自然句式、公式直输、双语错误。
+- AI 三后端 API/LOCAL_O/LOCAL_L、强度默认 HIGH、八指令；Token Economy 基础版；NETWORK 默认离线权限门。
+- 基础科学计算标准库；字节码 .aicb 与独立 EXE 打包。
+- Windows IDE（原生 Win32）+ 安装包、VS Code VSIX、示例与完整文档、AI 接手文档。
+- 状态诚实标注：Win7/32 位/Android/macOS NOT VERIFIED；GitHub/npm/WinGet/官网为准备包，未发布；npm scope 待所有者定。

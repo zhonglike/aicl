@@ -1,0 +1,4 @@
+IMPORT "mathlib.aicl" AS m
+PRINT m.add(20, 22), m.VERSION
+IMPORT "helper.aijs" AS h
+PRINT h.greet("世界")
