@@ -16,7 +16,7 @@
 
 namespace aicl {
 
-inline const char* VERSION = "0.1.2";
+inline const char* VERSION = "0.1.4";
 
 // ---------- bilingual errors ----------
 struct Error : std::exception {
@@ -197,6 +197,9 @@ struct Runtime {
   std::string intensity = "HIGH";     // default HIGH (SPEC §3.3)
   std::string backend;                // empty = from config
   bool networkOn = false;             // default offline (SPEC §3.5)
+  std::string apiBase;                // AIAPI(...) runtime override (memory only)
+  std::string apiKey;                 // AIAPI(...) key, memory only, never saved
+  std::string model;                  // AIAPI(...) optional model override
   std::vector<std::string> args;      // program args after --
   std::map<std::string, GlobalsPtr> moduleCache;
   int depth = 0;
