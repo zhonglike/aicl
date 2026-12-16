@@ -18,9 +18,11 @@ fi
 
 mkdir -p "$DIST_DIR"
 echo "Compiler: $($CXX --version | head -1)"
+WINDRES="${AICL_WINDRES:-$(echo "$CXX" | sed 's/g++.*/windres/')}"
+"$WINDRES" "$SCRIPT_DIR/aicl.rc" -O coff -o "$DIST_DIR/aicl_ide_res.o"
 "$CXX" -O2 -std=c++20 -static -mwindows -municode \
     -Wall -Wextra -Wno-unused-parameter \
-    "$SCRIPT_DIR/aicl_ide.cpp" \
+    "$SCRIPT_DIR/aicl_ide.cpp" "$DIST_DIR/aicl_ide_res.o" \
     -o "$DIST_DIR/AICL-IDE.exe" \
     -lcomctl32 -lgdi32 -lcomdlg32 -lshell32 -luser32 -lkernel32
 
