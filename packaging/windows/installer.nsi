@@ -1,5 +1,5 @@
 ; AICL IDE Windows installer (NSIS 3.x, Unicode)
-; Version 0.1.1 — Windows 10 x64 first; Windows 7 / 32-bit NOT VERIFIED yet.
+; Version 0.1.2 — Windows 10 x64 first; Windows 7 / 32-bit NOT VERIFIED yet.
 ; Expects prebuilt binaries in <repo>\dist\ (AICL-IDE.exe, aicl.exe).
 ; Build via build_installer.sh (makensis installer.nsi).
 
@@ -12,7 +12,7 @@ ${StrRep}
 ${UnStrRep}
 
 !define APP_NAME "AICL"
-!define APP_VERSION "0.1.1"
+!define APP_VERSION "0.1.2"
 !define PUBLISHER "zhonglike"
 !define REPO "..\.."
 !define DIST "${REPO}\dist"
@@ -25,12 +25,14 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 BrandingText "AICL — AI-Native Universal Computing Language"
 
-VIProductVersion "0.1.1.0"
+VIProductVersion "0.1.2.0"
 VIAddVersionKey "ProductName" "AICL IDE"
 VIAddVersionKey "FileVersion" "${APP_VERSION}"
 VIAddVersionKey "CompanyName" "${PUBLISHER}"
 VIAddVersionKey "FileDescription" "AICL IDE installer (.aijs == .aicl)"
 
+!define MUI_ICON "${REPO}\assets\aicl.ico"
+!define MUI_UNICON "${REPO}\assets\aicl.ico"
 !define MUI_ABORTWARNING
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_COMPONENTS
@@ -53,6 +55,7 @@ Section "AICL IDE + Compiler + Runtime (required)" SecMain
     SetOutPath "$INSTDIR"
     File "${DIST}\AICL-IDE.exe"
     File "${DIST}\aicl.exe"
+    File "${REPO}\assets\aicl.ico"
 
     ; Examples and docs are included when present in the repo checkout.
     !if /FileExists "${REPO}\examples\*.*"
@@ -84,6 +87,8 @@ Section "AICL IDE + Compiler + Runtime (required)" SecMain
         "DisplayVersion" "${APP_VERSION}"
     WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AICL" \
         "Publisher" "${PUBLISHER}"
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AICL" \
+        "DisplayIcon" "$INSTDIR\aicl.ico"
     WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AICL" \
         "NoModify" 1
     WriteRegDWORD HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\AICL" \
@@ -101,7 +106,7 @@ Section "File association (.aijs / .aicl)" SecAssoc
     WriteRegStr HKCU "Software\Classes\.aijs" "" "AICL.Source"
     WriteRegStr HKCU "Software\Classes\.aicl" "" "AICL.Source"
     WriteRegStr HKCU "Software\Classes\AICL.Source" "" "AICL Source (.aijs / .aicl)"
-    WriteRegStr HKCU "Software\Classes\AICL.Source\DefaultIcon" "" "$INSTDIR\AICL-IDE.exe,0"
+    WriteRegStr HKCU "Software\Classes\AICL.Source\DefaultIcon" "" "$INSTDIR\aicl.ico,0"
     WriteRegStr HKCU "Software\Classes\AICL.Source\shell\open\command" "" \
         '"$INSTDIR\AICL-IDE.exe" "%1"'
     WriteRegStr HKCU "Software\Classes\AICL.Source\shell\run" "" "Run with AICL"
