@@ -82,6 +82,61 @@ i += n;
 return out;
 }
 
+
+// AIAPI((url), key, intensity) / think((max)) line forms (bare, unquoted args)
+static std::string normalizeFullwidth(std::string s) {
+  auto rep = [&](const char* from, const char* to) {
+    size_t p = 0; std::string f = from;
+    while ((p = s.find(f, p)) != std::string::npos) { s.replace(p, f.size(), to); p += std::strlen(to); }
+  };
+  rep("（", "("); rep("）", ")"); rep("，", ",");
+  return s;
+}
+static std::string quoteArg(std::string a) {
+  a = trim(a);
+  while (a.size() >= 2 && a.front() == '(' && a.back() == ')') a = trim(a.substr(1, a.size() - 2));
+  if (a.size() >= 2 && (a.front() == '"' || a.front() == '\'') && a.back() == a.front())
+    a = a.substr(1, a.size() - 2);
+  std::string out = "\"";
+  for (char c : a) { if (c == '"' || c == '\\') out += '\\'; out += c; }
+  return out + "\"";
+}
+static std::optional<std::string> transformAiConfigLine(const std::string& tIn) {
+  std::string t = normalizeFullwidth(tIn);
+  auto splitArgs = [](const std::string& inner) {
+    std::vector<std::string> args; std::string cur; int depth = 0; bool inStr = false;
+    for (char c : inner) {
+      if (c == '"') inStr = !inStr;
+      if (!inStr && c == '(') depth++;
+      if (!inStr && c == ')') depth--;
+      if (!inStr && c == ',' && depth == 0) { args.push_back(cur); cur.clear(); continue; }
+      cur += c;
+    }
+    if (!trim(cur).empty() || !args.empty()) args.push_back(cur);
+    return args;
+  };
+  if (t.rfind("AIAPI", 0) == 0 || t.rfind("aiapi", 0) == 0) {
+    size_t open = t.find('('), close = t.rfind(')');
+    if (open == std::string::npos || close == std::string::npos || close <= open) return std::nullopt;
+    auto args = splitArgs(t.substr(open + 1, close - open - 1));
+    std::string out = "PRINT aiapi(";
+    for (size_t i = 0; i < args.size(); i++) { if (i) out += ", "; out += quoteArg(args[i]); }
+    return out + ")";
+  }
+  if ((t.rfind("think", 0) == 0 && t.size() > 5 && (t[5] == '(' || t[5] == ' '))) {
+    std::string rest = trim(t.substr(5));
+    while (rest.size() >= 2 && rest.front() == '(' && rest.back() == ')')
+      rest = trim(rest.substr(1, rest.size() - 2));
+    std::string lv;
+    for (char c : rest) if (std::isalpha((unsigned char)c)) lv += c;
+    std::string up = lv;
+    for (auto& c : up) if (c >= 'a' && c <= 'z') c -= 32;
+    if (up == "LOW" || up == "MEDIUM" || up == "HIGH" || up == "ULTRA" || up == "MAX")
+      return std::string("PRINT think_level(") + quoteArg(lv) + ")";
+  }
+  return std::nullopt;
+}
+
 std::string preprocessNatural(const std::string& source) {
 std::string out;
 size_t i = 0;
@@ -94,7 +149,8 @@ auto stripPrefix = [&](const char* w) -> std::optional<std::string> {
 if (t.rfind(w, 0) == 0) return trim(t.substr(std::strlen(w)));
 return std::nullopt;
 };
-if (auto e = stripPrefix("计算")) replaced = "PRINT (" + translateNaturalExpr(*e) + ")";
+if (auto e = transformAiConfigLine(t)) replaced = *e;
+else if (auto e = stripPrefix("计算")) replaced = "PRINT (" + translateNaturalExpr(*e) + ")";
 else if (auto e = stripPrefix("求值")) replaced = "PRINT (" + translateNaturalExpr(*e) + ")";
 else if (auto e = stripPrefix("calculate ")) replaced = "PRINT (" + *e + ")";
 else if (auto e = stripPrefix("Calculate ")) replaced = "PRINT (" + *e + ")";
