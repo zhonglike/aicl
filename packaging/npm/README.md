@@ -7,6 +7,7 @@ npm install -g @zhonglike/aicl
 aicl version
 aicl run hello.aijs
 aicl run hello.aicl
+aicl-ide          # open the AICL IDE (Windows x64, included)
 ```
 
 ```text
