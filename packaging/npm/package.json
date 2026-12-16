@@ -8,7 +8,8 @@
   "files": [
     "bin",
     "binaries",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
     "node": ">=16"
@@ -25,5 +26,8 @@
     "type": "git",
     "url": "git+https://github.com/zhonglike/aicl.git"
   },
-  "author": "zhonglike"
+  "author": "zhonglike",
+  "publishConfig": {
+    "access": "public"
+  }
 }
