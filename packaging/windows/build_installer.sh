@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Build the Windows installer (NSIS) and a portable zip for AICL 0.1.1.
+# Build the Windows installer (NSIS) and a portable zip for AICL 0.1.2.
 # Prerequisites (in <repo>/dist/): AICL-IDE.exe (ide/build_ide.sh) and
 # aicl.exe (core build). Examples/docs are bundled when present.
-# Outputs: dist/AICL-Setup-0.1.1.exe and dist/AICL-0.1.1-portable.zip
+# Outputs: dist/AICL-Setup-0.1.2.exe and dist/AICL-0.1.2-portable.zip
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 DIST_DIR="$REPO_DIR/dist"
-VERSION="0.1.1"
+VERSION="0.1.2"
 
 missing=0
 for exe in AICL-IDE.exe aicl.exe; do
@@ -32,14 +32,14 @@ fi
 STAGE="$DIST_DIR/portable/AICL-$VERSION"
 rm -rf "$DIST_DIR/portable"
 mkdir -p "$STAGE"
-cp "$DIST_DIR/AICL-IDE.exe" "$DIST_DIR/aicl.exe" "$STAGE/"
+cp "$DIST_DIR/AICL-IDE.exe" "$DIST_DIR/aicl.exe" "$REPO_DIR/assets/aicl.ico" "$STAGE/"
 [ -d "$REPO_DIR/examples" ] && cp -r "$REPO_DIR/examples" "$STAGE/"
 [ -d "$REPO_DIR/docs" ] && cp -r "$REPO_DIR/docs" "$STAGE/"
 for f in README.md SPEC.md LICENSE; do
     [ -f "$REPO_DIR/$f" ] && cp "$REPO_DIR/$f" "$STAGE/"
 done
 cat > "$STAGE/PORTABLE-README.txt" <<'EOF'
-AICL 0.1.1 portable package
+AICL 0.1.2 portable package
 ===========================
 Run AICL-IDE.exe to open the IDE, or use aicl.exe from a terminal:
   aicl run hello.aijs      (or hello.aicl — the two formats are identical)
