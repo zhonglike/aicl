@@ -7,12 +7,14 @@ SRC="src/util.cpp src/lexer.cpp src/parser.cpp src/compiler.cpp src/vm.cpp src/s
 if [ "$TARGET" = "windows" ]; then
   CXX="${CXX:-x86_64-w64-mingw32-g++-posix}"  # posix thread model: std::thread
   command -v "$CXX" >/dev/null || { echo "missing MinGW: $CXX" >&2; exit 1; }
-  "$CXX" -O2 -std=c++20 -static -o dist/aicl.exe $SRC -lws2_32
+  x86_64-w64-mingw32-windres aicl.rc -O coff -o dist/aicl_res.o
+  "$CXX" -O2 -std=c++20 -static -o dist/aicl.exe $SRC dist/aicl_res.o -lws2_32
   echo "built dist/aicl.exe"
 elif [ "$TARGET" = "windows32" ]; then
   CXX="${CXX:-i686-w64-mingw32-g++-posix}"
   command -v "$CXX" >/dev/null || { echo "missing MinGW: $CXX" >&2; exit 1; }
-  "$CXX" -O2 -std=c++20 -static -o dist/aicl32.exe $SRC -lws2_32
+  i686-w64-mingw32-windres aicl.rc -O coff -o dist/aicl_res32.o
+  "$CXX" -O2 -std=c++20 -static -o dist/aicl32.exe $SRC dist/aicl_res32.o -lws2_32
   echo "built dist/aicl32.exe"
 else
   CXX="${CXX:-g++}"
