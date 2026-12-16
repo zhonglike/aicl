@@ -193,6 +193,7 @@ static bool replReadLine(std::string& out, bool& continued) {
 static int repl() {
   auto globals = makeGlobals(".");
   std::printf("AICL %s REPL (.aijs/.aicl) — exit / 退出 to quit, Shift+Enter newline / 换行\n", VERSION);
+  std::printf("填 Key: aiapi(api地址, sk-密钥, high)   改强度: think(max)  [low/high/max]\n");
   std::string buffer;
   while (true) {
     std::printf(buffer.empty() ? "aicl> " : "...> ");
@@ -213,7 +214,10 @@ static int repl() {
     try {
       // single expression -> print its value
       std::string src = input;
-      try {
+      std::string head = trim(input);
+      bool configLine = head.rfind("think", 0) == 0 || head.rfind("aiapi", 0) == 0 ||
+                        head.rfind("AIAPI", 0) == 0;
+      if (!configLine) try {
         auto toks = lex("PRINT (" + trim(input) + ")", "<repl>");
         auto ast = parse(toks, "<repl>");
         (void)ast;
