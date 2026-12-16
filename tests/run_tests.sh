@@ -178,6 +178,12 @@ check module-export "2 42" "$AICL" run tests/cases/conversions_module.aicl
 check conv-error "转换失败:" "$AICL" run tests/cases/conversions_module.aicl
 
 echo ""
+
+# --- AIAPI / think intensity forms (2026-12-16) ---
+check aiapi-set "AIAPI 已设置: https://api.deepseek.com 强度 HIGH" "$AICL" run tests/cases/aiapi_think.aicl
+check think-max "思考强度已设为 MAX" "$AICL" run tests/cases/aiapi_think.aicl
+check think-low "思考强度已设为 LOW" "$AICL" run tests/cases/aiapi_think.aicl
+
 echo "RESULT: $PASS passed, $FAIL failed${FAILED:+ — failed:$FAILED}"
 rm -rf "$TMP"
 [ "$FAIL" -eq 0 ]
