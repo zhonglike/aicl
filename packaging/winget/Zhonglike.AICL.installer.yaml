@@ -4,6 +4,6 @@ InstallerType: exe
 Installers:
   - Architecture: x64
     InstallerUrl: https://github.com/zhonglike/aicl/releases/download/v0.1.5/AICL-Setup-0.1.5.exe
-    InstallerSha256: 954B7C27DF645A7E08534171684F5A8325A72227626ABA3E5068C6720CCB496F
+    InstallerSha256: 48654BA986269231D2053660912CF419226D62289D101F5CD6C9A87CAE8A294C
 ManifestType: installer
 ManifestVersion: 1.6.0
