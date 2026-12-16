@@ -1,5 +1,9 @@
 # 更新日志 Changelog
 
+## 0.1.2 — 2026-12-16
+- 新增 AICL 文件图标（assets/aicl.ico，多尺寸）：嵌入 IDE / aicl.exe / 安装器，.aijs 与 .aicl 双击用同一图标、同一 ProgID 在 IDE 打开；右键「Run with AICL」保留。
+- 官网下载页置顶 npm 安装与可复制 Markdown 文本框。
+
 ## 0.1.1 — 2026-12-16
 - 修复 IDE 语法高亮串色（RichEdit 换行字符计数漂移），打字颜色重置、高亮刷新加快。
 - IDE「运行」改单独控制台窗口运行（输出与退出码保留，支持交互输入）；检查/编译/打包仍在输出面板。
