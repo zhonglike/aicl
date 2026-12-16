@@ -1,0 +1,34 @@
+{
+  "name": "@zhonglike/aicl-cli",
+  "version": "0.1.1",
+  "description": "AICL CLI — AI-Native Universal Computing Language command line (.aijs/.aicl identical source format).",
+  "bin": {
+    "aicl": "bin/aicl.js",
+    "aicl-cli": "bin/aicl.js"
+  },
+  "files": [
+    "bin",
+    "binaries",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": [
+    "aicl",
+    "aijs",
+    "language",
+    "ai"
+  ],
+  "license": "MIT",
+  "homepage": "https://zhonglike.tech/aicl/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhonglike/aicl.git"
+  },
+  "author": "zhonglike",
+  "publishConfig": {
+    "access": "public"
+  }
+}
