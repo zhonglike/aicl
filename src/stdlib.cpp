@@ -807,6 +807,34 @@ void installStdlib(GlobalsPtr g) {
     needArgs(a, 1, 1, "ai_ask", line);
     return aiInstruction("ASK", text(a[0]), "", "", line);
   });
+  // AIAPI((url), key, intensity[, model]) — runtime-only config, key never saved
+  reg("aiapi", [](const Args& a, int line) {
+    if (a.size() < 2 || a.size() > 4)
+      fail("E_ARGS", "AIAPI 需要 (地址, 密钥, 强度[, 模型])", "AIAPI needs (url, key, intensity[, model])", line);
+    if (!g_rt) fail("E_AI", "AIAPI 只能在运行时设置", "AIAPI needs a runtime", line);
+    g_rt->apiBase = text(a[0]);
+    g_rt->apiKey = text(a[1]);
+    if (a.size() >= 3) {
+      std::string lv = text(a[2]);
+      for (auto& c : lv) if (c >= 'a' && c <= 'z') c -= 32;
+      if (lv != "LOW" && lv != "MEDIUM" && lv != "HIGH" && lv != "ULTRA" && lv != "MAX")
+        fail("E_AI", "思考强度只能是 low/medium/high/ultra/max", "intensity must be low/medium/high/ultra/max", line);
+      g_rt->intensity = lv;
+    }
+    if (a.size() >= 4) g_rt->model = text(a[3]);
+    g_rt->backend = "API";
+    return Value::text("AIAPI 已设置: " + g_rt->apiBase + " 强度 " + g_rt->intensity + "（密钥仅存内存）");
+  });
+  // think((max)) — set thinking intensity alone
+  reg("think_level", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "think", line);
+    std::string lv = text(a[0]);
+    for (auto& c : lv) if (c >= 'a' && c <= 'z') c -= 32;
+    if (lv != "LOW" && lv != "MEDIUM" && lv != "HIGH" && lv != "ULTRA" && lv != "MAX")
+      fail("E_AI", "思考强度只能是 low/medium/high/ultra/max", "intensity must be low/medium/high/ultra/max", line);
+    if (g_rt) g_rt->intensity = lv;
+    return Value::text("思考强度已设为 " + lv);
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
