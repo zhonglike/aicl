@@ -946,7 +946,17 @@ LET b = ASK "1+1 等于几" INTENSITY LOW
 | `LOCAL_O` | 本地模型服务适配（如 Ollama） | `local_o_base`（默认 http://127.0.0.1:11434）、`local_o_model` |
 | `LOCAL_L` | 独立本地推理后端适配（本地 HTTP 服务或本地命令） | `local_l_base` 或 `local_l_command` |
 
-逐条指定后端：`ASK "..." BACKEND LOCAL_O`。默认后端与参数用
+逐条指定后端：`ASK "..." BACKEND LOCAL_O`。
+
+程序内直接填 Key（密钥仅存内存、不落盘），并单独改强度：
+
+```aicl
+aiapi(https://api.deepseek.com, sk-你的密钥, high)
+think(max)
+LET ans = ASK "用一句话解释重力"
+```
+
+强度 `low/medium/high/ultra/max`。CLI REPL 里 Shift+Enter 换行不执行，Enter 提交。默认后端与参数用
 `aicl config` 管理，存放在 `.aicmodel` 配置文件：
 
 ```bash
