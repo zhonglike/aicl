@@ -6,10 +6,12 @@
 #ifdef _WIN32
 #include <windows.h>
 #include <direct.h>
+#include <conio.h>
 #else
 #include <unistd.h>
 #include <sys/stat.h>
 #include <limits.h>
+#include <termios.h>
 #endif
 
 using namespace aicl;
@@ -123,18 +125,85 @@ static void printHelp() {
       "      --backend API|LOCAL_O|LOCAL_L\n", VERSION);
   }
 }
+
+// REPL line reader: Shift+Enter inserts a newline instead of submitting.
+// Windows: _getwch + shift key state. POSIX terminals: kitty/CSI sequences
+// for Shift+Enter (ESC[13;2u, ESC[13;2~, ESC[27;2;13~). Plain Enter submits.
+// Returns false on EOF. `continued` is set when Shift+Enter ended the line.
+static bool replReadLine(std::string& out, bool& continued) {
+  continued = false;
+  out.clear();
+#ifdef _WIN32
+  if (!_isatty(_fileno(stdin))) return (bool)std::getline(std::cin, out);
+  while (true) {
+    int c = _getwch();
+    if (c == 0x1A) return false;                       // Ctrl+Z
+    if (c == 3) { std::printf("^C\n"); out.clear(); return true; }
+    if (c == '\r' || c == '\n') {
+      std::printf("\n"); std::fflush(stdout);
+      continued = (GetKeyState(VK_SHIFT) & 0x8000) != 0;
+      return true;
+    }
+    if (c == '\b') {
+      if (!out.empty()) { out.pop_back(); std::printf("\b \b"); std::fflush(stdout); }
+      continue;
+    }
+    if (c == 0 || c == 0xE0) { _getwch(); continue; }  // function keys
+    // encode wide char as UTF-8
+    wchar_t w = (wchar_t)c;
+    char buf[8];
+    int n = WideCharToMultiByte(CP_UTF8, 0, &w, 1, buf, sizeof buf, nullptr, nullptr);
+    if (n > 0) { out.append(buf, n); std::fwrite(buf, 1, n, stdout); std::fflush(stdout); }
+  }
+#else
+  if (!isatty(STDIN_FILENO)) return (bool)std::getline(std::cin, out);
+  termios oldt; tcgetattr(STDIN_FILENO, &oldt);
+  termios raw = oldt; raw.c_lflag &= ~(ICANON | ECHO); raw.c_cc[VMIN] = 1; raw.c_cc[VTIME] = 0;
+  tcsetattr(STDIN_FILENO, TCSANOW, &raw);
+  auto restore = [&] { tcsetattr(STDIN_FILENO, TCSANOW, &oldt); };
+  while (true) {
+    char c;
+    if (read(STDIN_FILENO, &c, 1) <= 0) { restore(); return false; }
+    if (c == 4) { restore(); return false; }           // Ctrl+D
+    if (c == 3) { std::printf("^C\n"); out.clear(); restore(); return true; }
+    if (c == '\r' || c == '\n') { std::printf("\n"); restore(); return true; }
+    if (c == 0x7F || c == '\b') {
+      if (!out.empty()) { out.pop_back(); std::printf("\b \b"); std::fflush(stdout); }
+      continue;
+    }
+    if (c == 0x1B) {                                    // escape sequence
+      std::string seq;
+      char b;
+      // read available sequence bytes (short timeout via VTIME)
+      termios t2 = raw; t2.c_cc[VMIN] = 0; t2.c_cc[VTIME] = 1;
+      tcsetattr(STDIN_FILENO, TCSANOW, &t2);
+      while (read(STDIN_FILENO, &b, 1) == 1) { seq += b; if (std::isalpha((unsigned char)b) || b == '~') break; }
+      tcsetattr(STDIN_FILENO, TCSANOW, &raw);
+      if (seq == "[13;2u" || seq == "[13;2~" || seq == "[27;2;13~") {
+        std::printf("\n"); continued = true; restore(); return true;
+      }
+      continue;
+    }
+    out += c;
+    std::fputc(c, stdout); std::fflush(stdout);
+  }
+#endif
+}
+
 static int repl() {
   auto globals = makeGlobals(".");
-  std::printf("AICL %s REPL (.aijs/.aicl) — exit / 退出 to quit\n", VERSION);
+  std::printf("AICL %s REPL (.aijs/.aicl) — exit / 退出 to quit, Shift+Enter newline / 换行\n", VERSION);
   std::string buffer;
   while (true) {
     std::printf(buffer.empty() ? "aicl> " : "...> ");
     std::fflush(stdout);
     std::string line;
-    if (!std::getline(std::cin, line)) break;
+    bool continued = false;
+    if (!replReadLine(line, continued)) break;
     std::string t = trim(line);
     if (buffer.empty() && (t == "exit" || t == "quit" || t == "退出")) break;
     buffer += line + "\n";
+    if (continued) continue;  // Shift+Enter: newline, do not submit
     int depth = 0;
     for (char c : buffer) { if (c == '{') depth++; if (c == '}') depth--; }
     if (depth > 0) continue;
