@@ -1,0 +1,5 @@
+// 0.2.0 标准库新函数
+PRINT clamp(15, 0, 10), gcd(12, 18), factorial(5)
+PRINT unique([1, 2, 2, 3]), flatten([[1, [2]], 3])
+PRINT base64_encode("AICL"), url_encode("a b")
+PRINT today(), len(uuid())
