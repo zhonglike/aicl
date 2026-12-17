@@ -1310,6 +1310,9 @@ aicl version | help        # --lang zh|en --intensity ... --backend ...
 - 统计/微积分/线代：`sum mean median stdev variance derivative integrate mat_mul det solve_linear`
 - 科学：`kinetic_energy potential_energy force ohm_voltage wave_speed celsius_to_kelvin molar_mass balance_equation`
 - 文件/数据：`read_file write_file append_file file_exists json_parse json_stringify read_data write_data`
+- 数组进阶/文本进阶：`shuffle unique flatten slice repeat pad_left pad_right`
+- 编码/时间：`base64_encode base64_decode url_encode url_decode uuid today format_time`
+- 数学进阶：`clamp sign gcd lcm factorial`
 - 并行/AI：`parallel_map ai_ask ai_generate`
 - 常量：`PI E SPEED_OF_LIGHT GRAVITY PLANCK BOLTZMANN AVOGADRO`
 
