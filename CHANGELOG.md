@@ -1,5 +1,8 @@
 # 更新日志 Changelog
 
+## 0.2.1 — 2026-12-17
+- 终端提示（aicl help / REPL 启动 / IDE 输出）加入官网链接 https://zhonglike.tech/aicl/ 、GitHub 仓库链接 https://github.com/zhonglike/aicl ，以及 aiapi 填 Key 与 think 改思考强度的说明。
+
 ## 0.2.0 — 2026-12-17
 - 标准库新增 18 个函数：clamp/sign/gcd/lcm/factorial、shuffle/unique/flatten/slice、repeat/pad_left/pad_right、base64_encode/base64_decode、url_encode/url_decode、uuid、today/format_time。
 - 新增示例 examples/stdlib020.aijs 与回归测试，测试套件 56/56。
