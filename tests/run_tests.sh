@@ -184,13 +184,17 @@ check aiapi-set "AIAPI 已设置: https://api.deepseek.com 强度 HIGH" "$AICL" 
 check think-max "思考强度已设为 MAX" "$AICL" run tests/cases/aiapi_think.aicl
 check think-low "思考强度已设为 LOW" "$AICL" run tests/cases/aiapi_think.aicl
 
-# --- 0.2.0 stdlib additions ---
+# --- 0.2.1 stdlib additions ---
 check stdlib020-math "10 -1 6 12 120" "$AICL" run tests/cases/stdlib020.aicl
 check stdlib020-unique "[1, 2, 3]" "$AICL" run tests/cases/stdlib020.aicl
 check stdlib020-flatten "[1, 2, 3, 4]" "$AICL" run tests/cases/stdlib020.aicl
 check stdlib020-slice "[2, 3] 你好" "$AICL" run tests/cases/stdlib020.aicl
 check stdlib020-text "ababab 007 x.." "$AICL" run tests/cases/stdlib020.aicl
 check stdlib020-base64 "QUlDTA== AICL" "$AICL" run tests/cases/stdlib020.aicl
+
+check help-website "官网：https://zhonglike.tech/aicl/" "$AICL" help
+check help-github "GitHub 仓库：https://github.com/zhonglike/aicl" "$AICL" help
+check help-aiapi "aiapi(api地址, sk-密钥, high)" "$AICL" help
 
 echo "RESULT: $PASS passed, $FAIL failed${FAILED:+ — failed:$FAILED}"
 rm -rf "$TMP"
