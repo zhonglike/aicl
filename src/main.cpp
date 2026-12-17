@@ -105,7 +105,10 @@ static void printHelp() {
       "  aicl pkg pack|list|unpack ...       .aicpkg module packages\n"
       "  aicl version | help\n\n"
       "Options: --lang zh|en  --intensity LOW|MEDIUM|HIGH|ULTRA|MAX (default HIGH)\n"
-      "         --backend API|LOCAL_O|LOCAL_L\n", VERSION);
+      "         --backend API|LOCAL_O|LOCAL_L\n\n"
+      "AI setup (in code or REPL): aiapi(api-url, sk-key, high)  think(max)  [low/high/max]\n"
+      "Website: https://zhonglike.tech/aicl/\n"
+      "GitHub:  https://github.com/zhonglike/aicl\n", VERSION);
   } else {
     std::printf(
       "AICL %s — AI 原生通用编程语言\n"
@@ -122,7 +125,10 @@ static void printHelp() {
       "  aicl pkg pack|list|unpack ...       .aicpkg 模块包\n"
       "  aicl version | help\n\n"
       "选项：--lang zh|en  --intensity LOW|MEDIUM|HIGH|ULTRA|MAX（默认 HIGH）\n"
-      "      --backend API|LOCAL_O|LOCAL_L\n", VERSION);
+      "      --backend API|LOCAL_O|LOCAL_L\n\n"
+      "AI 设置（写在代码或 REPL 里）：填 Key 用 aiapi(api地址, sk-密钥, high)，改思考强度用 think(max)，强度 low/high/max\n"
+      "官网：https://zhonglike.tech/aicl/\n"
+      "GitHub 仓库：https://github.com/zhonglike/aicl\n", VERSION);
   }
 }
 
@@ -194,6 +200,7 @@ static int repl() {
   auto globals = makeGlobals(".");
   std::printf("AICL %s REPL (.aijs/.aicl) — exit / 退出 to quit, Shift+Enter newline / 换行\n", VERSION);
   std::printf("填 Key: aiapi(api地址, sk-密钥, high)   改强度: think(max)  [low/high/max]\n");
+  std::printf("官网: https://zhonglike.tech/aicl/   GitHub: https://github.com/zhonglike/aicl\n");
   std::string buffer;
   while (true) {
     std::printf(buffer.empty() ? "aicl> " : "...> ");
