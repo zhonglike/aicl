@@ -839,7 +839,7 @@ void installStdlib(GlobalsPtr g) {
     return Value::text("思考强度已设为 " + lv);
   });
 
-  // ---- 0.2.0 standard library additions ----
+  // ---- 0.2.1 standard library additions ----
   reg("clamp", [](const Args& a, int line) {
     needArgs(a, 3, 3, "clamp", line);
     double x = num(a[0], "clamp", line), lo = num(a[1], "clamp", line), hi = num(a[2], "clamp", line);
