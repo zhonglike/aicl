@@ -5,6 +5,9 @@
 #include <random>
 #include <thread>
 #include <iostream>
+#include <algorithm>
+#include <functional>
+#include <ctime>
 
 namespace aicl {
 namespace {
@@ -834,6 +837,215 @@ void installStdlib(GlobalsPtr g) {
       fail("E_AI", "思考强度只能是 low/medium/high/ultra/max", "intensity must be low/medium/high/ultra/max", line);
     if (g_rt) g_rt->intensity = lv;
     return Value::text("思考强度已设为 " + lv);
+  });
+
+  // ---- 0.2.0 standard library additions ----
+  reg("clamp", [](const Args& a, int line) {
+    needArgs(a, 3, 3, "clamp", line);
+    double x = num(a[0], "clamp", line), lo = num(a[1], "clamp", line), hi = num(a[2], "clamp", line);
+    return numResult(std::min(hi, std::max(lo, x)));
+  });
+  reg("sign", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "sign", line);
+    double x = num(a[0], "sign", line);
+    return Value::integer(x > 0 ? 1 : x < 0 ? -1 : 0);
+  });
+  reg("gcd", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "gcd", line);
+    int64_t x = std::llabs((int64_t)num(a[0], "gcd", line));
+    int64_t y = std::llabs((int64_t)num(a[1], "gcd", line));
+    while (y) { int64_t t = x % y; x = y; y = t; }
+    return Value::integer(x);
+  });
+  reg("lcm", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "lcm", line);
+    int64_t x = std::llabs((int64_t)num(a[0], "lcm", line));
+    int64_t y = std::llabs((int64_t)num(a[1], "lcm", line));
+    if (!x || !y) return Value::integer(0);
+    int64_t g = x, t = y;
+    while (t) { int64_t r = g % t; g = t; t = r; }
+    return Value::integer(x / g * y);
+  });
+  reg("factorial", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "factorial", line);
+    int64_t n = (int64_t)num(a[0], "factorial", line);
+    if (n < 0) fail("E_MATH", "factorial 需要非负整数", "factorial needs a non-negative integer", line);
+    double r = 1;
+    for (int64_t i = 2; i <= n; i++) r *= (double)i;
+    return numResult(r);
+  });
+  reg("shuffle", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "shuffle", line);
+    if (a[0].type != Value::Array) fail("E_TYPE", "shuffle 需要数组", "shuffle needs ARRAY", line);
+    auto arr = std::make_shared<std::vector<Value>>(*a[0].arr);
+    std::shuffle(arr->begin(), arr->end(), rng());
+    return Value::array(arr);
+  });
+  reg("unique", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "unique", line);
+    if (a[0].type != Value::Array) fail("E_TYPE", "unique 需要数组", "unique needs ARRAY", line);
+    auto arr = std::make_shared<std::vector<Value>>();
+    for (auto& v : *a[0].arr) {
+      bool seen = false;
+      for (auto& u : *arr) if (u.display() == v.display() && u.type == v.type) { seen = true; break; }
+      if (!seen) arr->push_back(v);
+    }
+    return Value::array(arr);
+  });
+  reg("flatten", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "flatten", line);
+    if (a[0].type != Value::Array) fail("E_TYPE", "flatten 需要数组", "flatten needs ARRAY", line);
+    auto arr = std::make_shared<std::vector<Value>>();
+    std::function<void(const Value&)> walk = [&](const Value& v) {
+      if (v.type == Value::Array) for (auto& x : *v.arr) walk(x);
+      else arr->push_back(v);
+    };
+    walk(a[0]);
+    return Value::array(arr);
+  });
+  reg("slice", [](const Args& a, int line) {
+    needArgs(a, 2, 3, "slice", line);
+    int64_t lo = (int64_t)num(a[1], "slice", line);
+    if (a[0].type == Value::Array) {
+      int64_t n = (int64_t)a[0].arr->size();
+      int64_t hi = a.size() == 3 ? (int64_t)num(a[2], "slice", line) : n;
+      if (lo < 0) lo += n;
+      if (hi < 0) hi += n;
+      lo = std::max<int64_t>(0, std::min(lo, n));
+      hi = std::max<int64_t>(lo, std::min(hi, n));
+      auto arr = std::make_shared<std::vector<Value>>(a[0].arr->begin() + lo, a[0].arr->begin() + hi);
+      return Value::array(arr);
+    }
+    auto chars = utf8Chars(text(a[0]));
+    int64_t n = (int64_t)chars.size();
+    int64_t hi = a.size() == 3 ? (int64_t)num(a[2], "slice", line) : n;
+    if (lo < 0) lo += n;
+    if (hi < 0) hi += n;
+    lo = std::max<int64_t>(0, std::min(lo, n));
+    hi = std::max<int64_t>(lo, std::min(hi, n));
+    std::string out;
+    for (int64_t i = lo; i < hi; i++) out += chars[(size_t)i];
+    return Value::text(out);
+  });
+  reg("repeat", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "repeat", line);
+    int64_t n = (int64_t)num(a[1], "repeat", line);
+    if (n < 0) fail("E_MATH", "repeat 次数不能为负", "repeat count cannot be negative", line);
+    std::string out;
+    for (int64_t i = 0; i < n; i++) out += text(a[0]);
+    return Value::text(out);
+  });
+  reg("pad_left", [](const Args& a, int line) {
+    needArgs(a, 2, 3, "pad_left", line);
+    std::string s = text(a[0]);
+    int64_t w = (int64_t)num(a[1], "pad_left", line);
+    std::string pad = a.size() == 3 ? text(a[2]) : " ";
+    if (pad.empty()) pad = " ";
+    while ((int64_t)utf8Chars(s).size() < w) s = pad + s;
+    return Value::text(s);
+  });
+  reg("pad_right", [](const Args& a, int line) {
+    needArgs(a, 2, 3, "pad_right", line);
+    std::string s = text(a[0]);
+    int64_t w = (int64_t)num(a[1], "pad_right", line);
+    std::string pad = a.size() == 3 ? text(a[2]) : " ";
+    if (pad.empty()) pad = " ";
+    while ((int64_t)utf8Chars(s).size() < w) s += pad;
+    return Value::text(s);
+  });
+  reg("base64_encode", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "base64_encode", line);
+    static const char* T = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    std::string s = text(a[0]), out;
+    for (size_t i = 0; i < s.size(); i += 3) {
+      int rem = (int)std::min<size_t>(3, s.size() - i);
+      uint32_t v = 0;
+      for (int j = 0; j < 3; j++) v = (v << 8) | (j < rem ? (unsigned char)s[i + j] : 0);
+      out += T[(v >> 18) & 63]; out += T[(v >> 12) & 63];
+      out += rem > 1 ? T[(v >> 6) & 63] : '=';
+      out += rem > 2 ? T[v & 63] : '=';
+    }
+    return Value::text(out);
+  });
+  reg("base64_decode", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "base64_decode", line);
+    std::string s = text(a[0]), out;
+    auto val = [](char c) -> int {
+      if (c >= 'A' && c <= 'Z') return c - 'A';
+      if (c >= 'a' && c <= 'z') return c - 'a' + 26;
+      if (c >= '0' && c <= '9') return c - '0' + 52;
+      if (c == '+') return 62;
+      if (c == '/') return 63;
+      return -1;
+    };
+    int buf = 0, bits = 0;
+    for (char c : s) {
+      if (c == '=' || c == '\n' || c == '\r' || c == ' ') continue;
+      int v = val(c);
+      if (v < 0) fail("E_TEXT", "base64 字符无效", "invalid base64 character", line);
+      buf = (buf << 6) | v; bits += 6;
+      if (bits >= 8) { bits -= 8; out += (char)((buf >> bits) & 0xFF); }
+    }
+    return Value::text(out);
+  });
+  reg("url_encode", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "url_encode", line);
+    std::string s = text(a[0]), out;
+    char hex[4];
+    for (unsigned char c : s) {
+      if (std::isalnum(c) || c == '-' || c == '_' || c == '.' || c == '~') out += (char)c;
+      else { std::snprintf(hex, sizeof hex, "%%%02X", c); out += hex; }
+    }
+    return Value::text(out);
+  });
+  reg("url_decode", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "url_decode", line);
+    std::string s = text(a[0]), out;
+    for (size_t i = 0; i < s.size(); i++) {
+      if (s[i] == '%' && i + 2 < s.size()) {
+        out += (char)std::strtol(s.substr(i + 1, 2).c_str(), nullptr, 16);
+        i += 2;
+      } else if (s[i] == '+') out += ' ';
+      else out += s[i];
+    }
+    return Value::text(out);
+  });
+  reg("uuid", [](const Args& a, int line) {
+    needArgs(a, 0, 0, "uuid", line);
+    uint64_t x = rng()(), y = rng()();
+    x = (x & 0xFFFFFFFFFFFF0FFFULL) | 0x4000ULL;
+    y = (y & 0x3FFFFFFFFFFFFFFFULL) | 0x8000000000000000ULL;
+    char buf[40];
+    std::snprintf(buf, sizeof buf, "%08x-%04x-%04x-%04x-%012llx",
+                  (unsigned)(x >> 32), (unsigned)((x >> 16) & 0xFFFF), (unsigned)(x & 0xFFFF),
+                  (unsigned)(y >> 48), (unsigned long long)(y & 0xFFFFFFFFFFFFULL));
+    return Value::text(buf);
+  });
+  reg("today", [](const Args& a, int line) {
+    needArgs(a, 0, 0, "today", line);
+    std::time_t t = std::time(nullptr);
+    std::tm tmv{};
+#ifdef _WIN32
+    localtime_s(&tmv, &t);
+#else
+    localtime_r(&t, &tmv);
+#endif
+    char buf[16];
+    std::strftime(buf, sizeof buf, "%Y-%m-%d", &tmv);
+    return Value::text(buf);
+  });
+  reg("format_time", [](const Args& a, int line) {
+    needArgs(a, 1, 2, "format_time", line);
+    std::time_t t = a.size() == 2 ? (std::time_t)num(a[1], "format_time", line) : std::time(nullptr);
+    std::tm tmv{};
+#ifdef _WIN32
+    localtime_s(&tmv, &t);
+#else
+    localtime_r(&t, &tmv);
+#endif
+    char buf[256];
+    std::strftime(buf, sizeof buf, text(a[0]).c_str(), &tmv);
+    return Value::text(buf);
   });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
