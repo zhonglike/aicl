@@ -1,5 +1,9 @@
 # 更新日志 Changelog
 
+## 0.2.0 — 2026-12-17
+- 标准库新增 18 个函数：clamp/sign/gcd/lcm/factorial、shuffle/unique/flatten/slice、repeat/pad_left/pad_right、base64_encode/base64_decode、url_encode/url_decode、uuid、today/format_time。
+- 新增示例 examples/stdlib020.aijs 与回归测试，测试套件 56/56。
+
 ## 0.1.5 — 2026-12-16
 - 修复 Windows 上 curl 配置路径反斜杠被转义导致 AI 请求失败（用户实测报错）。
 - 启动提示行加入 aiapi/think 指令说明（REPL 与 IDE）。
