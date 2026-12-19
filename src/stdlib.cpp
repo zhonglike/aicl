@@ -1047,6 +1047,54 @@ void installStdlib(GlobalsPtr g) {
     std::strftime(buf, sizeof buf, text(a[0]).c_str(), &tmv);
     return Value::text(buf);
   });
+  // ---- 0.2.2 standard library additions ----
+  reg("is_prime", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "is_prime", line);
+    double x = num(a[0], "is_prime", line);
+    if (x < 2 || x != std::floor(x)) return Value::boolean(false);
+    int64_t n = (int64_t)x;
+    if (n % 2 == 0) return Value::boolean(n == 2);
+    for (int64_t d = 3; d <= n / d; d += 2)
+      if (n % d == 0) return Value::boolean(false);
+    return Value::boolean(true);
+  });
+  reg("index_of", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "index_of", line);
+    if (a[0].type == Value::Array) {
+      for (size_t i = 0; i < a[0].arr->size(); i++) {
+        const Value& v = (*a[0].arr)[i];
+        if (v.display() == a[1].display() && v.type == a[1].type)
+          return Value::integer((int64_t)i);
+      }
+      return Value::integer(-1);
+    }
+    if (a[0].type == Value::Text) {
+      std::string needle = text(a[1]);
+      if (needle.empty()) fail("E_TEXT", "index_of 查找内容不能为空", "index_of needle cannot be empty", line);
+      size_t pos = a[0].s.find(needle);
+      if (pos == std::string::npos) return Value::integer(-1);
+      return Value::integer((int64_t)utf8Chars(a[0].s.substr(0, pos)).size());
+    }
+    fail("E_TYPE", "index_of 需要文本/数组", "index_of needs TEXT/ARRAY", line);
+  });
+  reg("count_of", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "count_of", line);
+    if (a[0].type == Value::Array) {
+      int64_t n = 0;
+      for (auto& v : *a[0].arr)
+        if (v.display() == a[1].display() && v.type == a[1].type) n++;
+      return Value::integer(n);
+    }
+    if (a[0].type == Value::Text) {
+      std::string needle = text(a[1]);
+      if (needle.empty()) fail("E_TEXT", "count_of 查找内容不能为空", "count_of needle cannot be empty", line);
+      int64_t n = 0;
+      size_t pos = 0;
+      while ((pos = a[0].s.find(needle, pos)) != std::string::npos) { n++; pos += needle.size(); }
+      return Value::integer(n);
+    }
+    fail("E_TYPE", "count_of 需要文本/数组", "count_of needs TEXT/ARRAY", line);
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
