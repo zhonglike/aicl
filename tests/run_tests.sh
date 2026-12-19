@@ -192,6 +192,11 @@ check stdlib020-slice "[2, 3] 你好" "$AICL" run tests/cases/stdlib020.aicl
 check stdlib020-text "ababab 007 x.." "$AICL" run tests/cases/stdlib020.aicl
 check stdlib020-base64 "QUlDTA== AICL" "$AICL" run tests/cases/stdlib020.aicl
 
+# --- 0.2.2 stdlib additions ---
+check stdlib022-prime "TRUE TRUE FALSE FALSE" "$AICL" run tests/cases/stdlib022.aicl
+check stdlib022-index "1 -1 2" "$AICL" run tests/cases/stdlib022.aicl
+check stdlib022-count "3 3 2" "$AICL" run tests/cases/stdlib022.aicl
+
 check help-website "官网：https://zhonglike.tech/aicl/" "$AICL" help
 check help-github "GitHub 仓库：https://github.com/zhonglike/aicl" "$AICL" help
 check help-aiapi "aiapi(api地址, sk-密钥, high)" "$AICL" help
