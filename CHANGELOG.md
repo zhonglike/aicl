@@ -1,5 +1,9 @@
 # 更新日志 Changelog
 
+## 0.2.2 — 2026-12-19
+- 标准库新增 3 个函数：`is_prime(n)` 素数判断；`index_of(数组或文本, 值)` 返回首次出现位置（文本按字符计，未找到 -1）；`count_of(数组或文本, 值)` 返回出现次数（文本为不重叠计数）。
+- 新增示例 examples/stdlib022.aijs 与回归测试。
+
 ## 0.2.1 — 2026-12-17
 - 终端提示（aicl help / REPL 启动 / IDE 输出）加入官网链接 https://zhonglike.tech/aicl/ 、GitHub 仓库链接 https://github.com/zhonglike/aicl ，以及 aiapi 填 Key 与 think 改思考强度的说明。
 
