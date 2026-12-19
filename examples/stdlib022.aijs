@@ -1,0 +1,4 @@
+// 0.2.2 标准库新函数：is_prime / index_of / count_of
+PRINT is_prime(97), is_prime(91)
+PRINT index_of(["a", "b", "c"], "b"), index_of("你好，AICL", "AICL")
+PRINT count_of([1, 2, 2, 3], 2), count_of("aicl aicl", "aicl")
