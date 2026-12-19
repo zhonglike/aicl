@@ -1,6 +1,6 @@
 {
   "name": "@zhonglike/aicl",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "AICL — AI-Native Universal Computing Language (.aijs/.aicl identical source format). CLI + Windows IDE included.",
   "bin": {
     "aicl": "bin/aicl.js",
