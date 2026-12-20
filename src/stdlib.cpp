@@ -1095,6 +1095,51 @@ void installStdlib(GlobalsPtr g) {
     }
     fail("E_TYPE", "count_of 需要文本/数组", "count_of needs TEXT/ARRAY", line);
   });
+  // ---- 0.2.3 standard library additions ----
+  reg("last_index_of", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "last_index_of", line);
+    if (a[0].type == Value::Array) {
+      for (size_t i = a[0].arr->size(); i-- > 0;) {
+        const Value& v = (*a[0].arr)[i];
+        if (v.display() == a[1].display() && v.type == a[1].type)
+          return Value::integer((int64_t)i);
+      }
+      return Value::integer(-1);
+    }
+    if (a[0].type == Value::Text) {
+      std::string needle = text(a[1]);
+      if (needle.empty()) fail("E_TEXT", "last_index_of 查找内容不能为空", "last_index_of needle cannot be empty", line);
+      size_t pos = a[0].s.rfind(needle);
+      if (pos == std::string::npos) return Value::integer(-1);
+      return Value::integer((int64_t)utf8Chars(a[0].s.substr(0, pos)).size());
+    }
+    fail("E_TYPE", "last_index_of 需要文本/数组", "last_index_of needs TEXT/ARRAY", line);
+  });
+  reg("mode", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "mode", line);
+    if (a[0].type != Value::Array) fail("E_TYPE", "mode 需要数组", "mode needs ARRAY", line);
+    if (a[0].arr->empty()) fail("E_MATH", "空数组没有众数", "mode of empty array", line);
+    size_t best = 0, bestCount = 0;
+    for (size_t i = 0; i < a[0].arr->size(); i++) {
+      size_t n = 0;
+      for (auto& v : *a[0].arr)
+        if (v.display() == (*a[0].arr)[i].display() && v.type == (*a[0].arr)[i].type) n++;
+      if (n > bestCount) { bestCount = n; best = i; }
+    }
+    return (*a[0].arr)[best];
+  });
+  reg("title_case", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "title_case", line);
+    std::string s = text(a[0]);
+    bool wordStart = true;
+    for (auto& c : s) {
+      if (c >= 'a' && c <= 'z') { if (wordStart) c -= 32; wordStart = false; }
+      else if (c >= 'A' && c <= 'Z') { if (!wordStart) c += 32; wordStart = false; }
+      else if (c == ' ' || c == '\t' || c == '\n') wordStart = true;
+      else wordStart = false;
+    }
+    return Value::text(s);
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
