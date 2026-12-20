@@ -1,9 +1,9 @@
 PackageIdentifier: Zhonglike.AICL
-PackageVersion: 0.2.2
+PackageVersion: 0.2.3
 InstallerType: exe
 Installers:
   - Architecture: x64
-    InstallerUrl: https://github.com/zhonglike/aicl/releases/download/v0.2.2/AICL-Setup-0.2.2.exe
-    InstallerSha256: BDF52F44951E776E96C6D54C00FE43ABBAD6E6F5DDC123FC4FB825A658EAF283
+    InstallerUrl: https://github.com/zhonglike/aicl/releases/download/v0.2.3/AICL-Setup-0.2.3.exe
+    InstallerSha256: 043173419B405CB3559A4A3B80BA23C8F5EAAEB496E500525FA814107F47CF82
 ManifestType: installer
 ManifestVersion: 1.6.0
