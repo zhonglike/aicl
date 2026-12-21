@@ -1,0 +1,4 @@
+// 0.2.4 标准库新函数：product / zip / capitalize
+PRINT product([2, 3, 4])
+PRINT zip(["a", "b"], [1, 2])
+PRINT capitalize("hELLO aicl")
