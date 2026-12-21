@@ -1140,6 +1140,38 @@ void installStdlib(GlobalsPtr g) {
     }
     return Value::text(s);
   });
+  // ---- 0.2.4 standard library additions ----
+  reg("product", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "product", line);
+    if (a[0].type != Value::Array) fail("E_TYPE", "product 需要数组", "product needs ARRAY", line);
+    double r = 1;
+    for (auto& v : *a[0].arr) r *= num(v, "product", line);
+    return numResult(r);
+  });
+  reg("zip", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "zip", line);
+    if (a[0].type != Value::Array || a[1].type != Value::Array)
+      fail("E_TYPE", "zip 需要两个数组", "zip needs two ARRAYs", line);
+    auto out = std::make_shared<std::vector<Value>>();
+    size_t n = std::min(a[0].arr->size(), a[1].arr->size());
+    for (size_t i = 0; i < n; i++) {
+      auto pair = std::make_shared<std::vector<Value>>();
+      pair->push_back((*a[0].arr)[i]);
+      pair->push_back((*a[1].arr)[i]);
+      out->push_back(Value::array(pair));
+    }
+    return Value::array(out);
+  });
+  reg("capitalize", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "capitalize", line);
+    std::string s = text(a[0]);
+    for (size_t i = 0; i < s.size(); i++) {
+      char c = s[i];
+      if (i == 0 && c >= 'a' && c <= 'z') s[i] = c - 32;
+      else if (i > 0 && c >= 'A' && c <= 'Z') s[i] = c + 32;
+    }
+    return Value::text(s);
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
