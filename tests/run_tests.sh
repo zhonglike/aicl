@@ -202,6 +202,11 @@ check stdlib023-last-index "3 -1 2" "$AICL" run tests/cases/stdlib023.aicl
 check stdlib023-mode "2 b 5" "$AICL" run tests/cases/stdlib023.aicl
 check stdlib023-title "Hello Aicl World Ai-native Language" "$AICL" run tests/cases/stdlib023.aicl
 
+# --- 0.2.4 stdlib additions ---
+check stdlib024-product "24 1 6" "$AICL" run tests/cases/stdlib024.aicl
+check stdlib024-zip '[["a", 1], ["b", 2]]' "$AICL" run tests/cases/stdlib024.aicl
+check stdlib024-capitalize "Hello aicl" "$AICL" run tests/cases/stdlib024.aicl
+
 check help-website "官网：https://zhonglike.tech/aicl/" "$AICL" help
 check help-github "GitHub 仓库：https://github.com/zhonglike/aicl" "$AICL" help
 check help-aiapi "aiapi(api地址, sk-密钥, high)" "$AICL" help
