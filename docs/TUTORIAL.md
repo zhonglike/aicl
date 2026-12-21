@@ -1312,8 +1312,9 @@ aicl version | help        # --lang zh|en --intensity ... --backend ...
 - 文件/数据：`read_file write_file append_file file_exists json_parse json_stringify read_data write_data`
 - 数组进阶/文本进阶：`shuffle unique flatten slice repeat pad_left pad_right`
 - 编码/时间：`base64_encode base64_decode url_encode url_decode uuid today format_time`
-- 数学进阶：`clamp sign gcd lcm factorial is_prime mode`
-- 查找/计数：`index_of count_of`（数组或文本；index_of 未找到返回 -1，文本位置按字符计）
+- 数学进阶：`clamp sign gcd lcm factorial is_prime mode product`
+- 查找/计数：`index_of last_index_of count_of`（数组或文本；未找到返回 -1，文本位置按字符计）
+- 数组/文本进阶：`zip`（两数组配对）、`title_case capitalize`（英文大小写）
 - 并行/AI：`parallel_map ai_ask ai_generate`
 - 常量：`PI E SPEED_OF_LIGHT GRAVITY PLANCK BOLTZMANN AVOGADRO`
 
