@@ -1,0 +1,4 @@
+// 0.2.5 标准库新函数：chunk / swap_case / is_palindrome
+PRINT chunk([1, 2, 3, 4, 5], 2)
+PRINT swap_case("Hello AICL")
+PRINT is_palindrome("abba"), is_palindrome("你好你")
