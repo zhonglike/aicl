@@ -1,0 +1,3 @@
+PRINT chunk([1, 2, 3, 4, 5], 2), chunk([], 3)
+PRINT swap_case("Hello AICL"), swap_case("你好 Ab")
+PRINT is_palindrome("abba"), is_palindrome("aicl"), is_palindrome("你好你")
