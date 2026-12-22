@@ -1172,6 +1172,39 @@ void installStdlib(GlobalsPtr g) {
     }
     return Value::text(s);
   });
+  // ---- 0.2.5 standard library additions ----
+  reg("chunk", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "chunk", line);
+    if (a[0].type != Value::Array) fail("E_TYPE", "chunk 需要数组", "chunk needs ARRAY", line);
+    double sz = num(a[1], "chunk", line);
+    if (sz < 1 || sz != std::floor(sz))
+      fail("E_MATH", "chunk 分块大小须为正整数", "chunk size must be a positive integer", line);
+    auto out = std::make_shared<std::vector<Value>>();
+    size_t step = (size_t)sz;
+    for (size_t i = 0; i < a[0].arr->size(); i += step) {
+      auto part = std::make_shared<std::vector<Value>>();
+      for (size_t j = i; j < std::min(i + step, a[0].arr->size()); j++)
+        part->push_back((*a[0].arr)[j]);
+      out->push_back(Value::array(part));
+    }
+    return Value::array(out);
+  });
+  reg("swap_case", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "swap_case", line);
+    std::string s = text(a[0]);
+    for (auto& c : s) {
+      if (c >= 'a' && c <= 'z') c -= 32;
+      else if (c >= 'A' && c <= 'Z') c += 32;
+    }
+    return Value::text(s);
+  });
+  reg("is_palindrome", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "is_palindrome", line);
+    auto chars = utf8Chars(text(a[0]));
+    for (size_t i = 0; i < chars.size() / 2; i++)
+      if (chars[i] != chars[chars.size() - 1 - i]) return Value::boolean(false);
+    return Value::boolean(true);
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
