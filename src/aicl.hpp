@@ -16,7 +16,7 @@
 
 namespace aicl {
 
-inline const char* VERSION = "0.2.4";
+inline const char* VERSION = "0.2.5";
 
 // ---------- bilingual errors ----------
 struct Error : std::exception {
