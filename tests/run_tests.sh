@@ -212,6 +212,11 @@ check stdlib025-chunk "[[1, 2], [3, 4], [5]] []" "$AICL" run tests/cases/stdlib0
 check stdlib025-swap "hELLO aicl" "$AICL" run tests/cases/stdlib025.aicl
 check stdlib025-palindrome "TRUE FALSE TRUE" "$AICL" run tests/cases/stdlib025.aicl
 
+# --- 0.2.6 stdlib additions ---
+check stdlib026-rotate "[3, 4, 5, 1, 2] [5, 1, 2, 3, 4] 好你" "$AICL" run tests/cases/stdlib026.aicl
+check stdlib026-take "[1, 2] 你好世" "$AICL" run tests/cases/stdlib026.aicl
+check stdlib026-drop "[3, 4, 5] 界" "$AICL" run tests/cases/stdlib026.aicl
+
 check help-website "官网：https://zhonglike.tech/aicl/" "$AICL" help
 check help-github "GitHub 仓库：https://github.com/zhonglike/aicl" "$AICL" help
 check help-aiapi "aiapi(api地址, sk-密钥, high)" "$AICL" help
