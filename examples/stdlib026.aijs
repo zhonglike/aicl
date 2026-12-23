@@ -1,0 +1,5 @@
+// 0.2.6 标准库新函数：rotate / take / drop（数组与文本通用，文本按字符计）
+PRINT rotate([1, 2, 3, 4, 5], 2)
+PRINT rotate("你好世界", -1)
+PRINT take([1, 2, 3], 2), take("你好世界", 3)
+PRINT drop([1, 2, 3, 4, 5], 2), drop("你好世界", 3)
