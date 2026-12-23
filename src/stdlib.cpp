@@ -1205,6 +1205,72 @@ void installStdlib(GlobalsPtr g) {
       if (chars[i] != chars[chars.size() - 1 - i]) return Value::boolean(false);
     return Value::boolean(true);
   });
+  // ---- 0.2.6 standard library additions ----
+  reg("rotate", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "rotate", line);
+    double x = num(a[1], "rotate", line);
+    if (x != std::floor(x))
+      fail("E_MATH", "rotate 位移须为整数", "rotate shift must be an integer", line);
+    int64_t shift = (int64_t)x;
+    if (a[0].type == Value::Array) {
+      int64_t n = (int64_t)a[0].arr->size();
+      auto out = std::make_shared<std::vector<Value>>();
+      if (n == 0) return Value::array(out);
+      int64_t k = ((shift % n) + n) % n;  // left rotation; negative shifts right
+      for (int64_t i = 0; i < n; i++) out->push_back((*a[0].arr)[(size_t)((i + k) % n)]);
+      return Value::array(out);
+    }
+    if (a[0].type == Value::Text) {
+      auto chars = utf8Chars(a[0].s);
+      int64_t n = (int64_t)chars.size();
+      if (n == 0) return Value::text("");
+      int64_t k = ((shift % n) + n) % n;
+      std::string out;
+      for (int64_t i = 0; i < n; i++) out += chars[(size_t)((i + k) % n)];
+      return Value::text(out);
+    }
+    fail("E_TYPE", "rotate 需要数组或文本", "rotate needs ARRAY or TEXT", line);
+  });
+  reg("take", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "take", line);
+    double x = num(a[1], "take", line);
+    if (x < 0 || x != std::floor(x))
+      fail("E_MATH", "take 个数须为非负整数", "take count must be a non-negative integer", line);
+    int64_t count = (int64_t)x;
+    if (a[0].type == Value::Array) {
+      int64_t n = std::min(count, (int64_t)a[0].arr->size());
+      auto out = std::make_shared<std::vector<Value>>(a[0].arr->begin(), a[0].arr->begin() + n);
+      return Value::array(out);
+    }
+    if (a[0].type == Value::Text) {
+      auto chars = utf8Chars(a[0].s);
+      int64_t n = std::min(count, (int64_t)chars.size());
+      std::string out;
+      for (int64_t i = 0; i < n; i++) out += chars[(size_t)i];
+      return Value::text(out);
+    }
+    fail("E_TYPE", "take 需要数组或文本", "take needs ARRAY or TEXT", line);
+  });
+  reg("drop", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "drop", line);
+    double x = num(a[1], "drop", line);
+    if (x < 0 || x != std::floor(x))
+      fail("E_MATH", "drop 个数须为非负整数", "drop count must be a non-negative integer", line);
+    int64_t count = (int64_t)x;
+    if (a[0].type == Value::Array) {
+      int64_t n = std::min(count, (int64_t)a[0].arr->size());
+      auto out = std::make_shared<std::vector<Value>>(a[0].arr->begin() + n, a[0].arr->end());
+      return Value::array(out);
+    }
+    if (a[0].type == Value::Text) {
+      auto chars = utf8Chars(a[0].s);
+      int64_t n = std::min(count, (int64_t)chars.size());
+      std::string out;
+      for (int64_t i = n; i < (int64_t)chars.size(); i++) out += chars[(size_t)i];
+      return Value::text(out);
+    }
+    fail("E_TYPE", "drop 需要数组或文本", "drop needs ARRAY or TEXT", line);
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
