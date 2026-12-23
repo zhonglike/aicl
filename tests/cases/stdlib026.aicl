@@ -1,0 +1,3 @@
+PRINT rotate([1, 2, 3, 4, 5], 2), rotate([1, 2, 3, 4, 5], -1), rotate("你好", 1)
+PRINT take([1, 2, 3], 2), take("你好世界", 3)
+PRINT drop([1, 2, 3, 4, 5], 2), drop("你好世界", 3)
