@@ -1,0 +1,3 @@
+PRINT take_last([1, 2, 3, 4, 5], 2), take_last("你好世界", 2), take_last([1], 9)
+PRINT drop_last([1, 2, 3, 4, 5], 2), drop_last("你好世界", 3), drop_last("你好", 9)
+PRINT intersperse([1, 2, 3], 0), intersperse("abc", "-"), intersperse([], 0)
