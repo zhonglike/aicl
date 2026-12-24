@@ -217,6 +217,11 @@ check stdlib026-rotate "[3, 4, 5, 1, 2] [5, 1, 2, 3, 4] 好你" "$AICL" run test
 check stdlib026-take "[1, 2] 你好世" "$AICL" run tests/cases/stdlib026.aicl
 check stdlib026-drop "[3, 4, 5] 界" "$AICL" run tests/cases/stdlib026.aicl
 
+# --- 0.2.7 stdlib additions ---
+check stdlib027-take-last "[4, 5] 世界 [1]" "$AICL" run tests/cases/stdlib027.aicl
+check stdlib027-drop-last "[1, 2, 3] 你" "$AICL" run tests/cases/stdlib027.aicl
+check stdlib027-intersperse "[1, 0, 2, 0, 3] a-b-c []" "$AICL" run tests/cases/stdlib027.aicl
+
 check help-website "官网：https://zhonglike.tech/aicl/" "$AICL" help
 check help-github "GitHub 仓库：https://github.com/zhonglike/aicl" "$AICL" help
 check help-aiapi "aiapi(api地址, sk-密钥, high)" "$AICL" help
