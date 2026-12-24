@@ -1271,6 +1271,69 @@ void installStdlib(GlobalsPtr g) {
     }
     fail("E_TYPE", "drop 需要数组或文本", "drop needs ARRAY or TEXT", line);
   });
+  // ---- 0.2.7 standard library additions ----
+  reg("take_last", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "take_last", line);
+    double x = num(a[1], "take_last", line);
+    if (x < 0 || x != std::floor(x))
+      fail("E_MATH", "take_last 个数须为非负整数", "take_last count must be a non-negative integer", line);
+    int64_t count = (int64_t)x;
+    if (a[0].type == Value::Array) {
+      int64_t n = std::min(count, (int64_t)a[0].arr->size());
+      auto out = std::make_shared<std::vector<Value>>(a[0].arr->end() - n, a[0].arr->end());
+      return Value::array(out);
+    }
+    if (a[0].type == Value::Text) {
+      auto chars = utf8Chars(a[0].s);
+      int64_t n = std::min(count, (int64_t)chars.size());
+      std::string out;
+      for (int64_t i = (int64_t)chars.size() - n; i < (int64_t)chars.size(); i++) out += chars[(size_t)i];
+      return Value::text(out);
+    }
+    fail("E_TYPE", "take_last 需要数组或文本", "take_last needs ARRAY or TEXT", line);
+  });
+  reg("drop_last", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "drop_last", line);
+    double x = num(a[1], "drop_last", line);
+    if (x < 0 || x != std::floor(x))
+      fail("E_MATH", "drop_last 个数须为非负整数", "drop_last count must be a non-negative integer", line);
+    int64_t count = (int64_t)x;
+    if (a[0].type == Value::Array) {
+      int64_t n = std::min(count, (int64_t)a[0].arr->size());
+      auto out = std::make_shared<std::vector<Value>>(a[0].arr->begin(), a[0].arr->end() - n);
+      return Value::array(out);
+    }
+    if (a[0].type == Value::Text) {
+      auto chars = utf8Chars(a[0].s);
+      int64_t n = std::min(count, (int64_t)chars.size());
+      std::string out;
+      for (int64_t i = 0; i < (int64_t)chars.size() - n; i++) out += chars[(size_t)i];
+      return Value::text(out);
+    }
+    fail("E_TYPE", "drop_last 需要数组或文本", "drop_last needs ARRAY or TEXT", line);
+  });
+  reg("intersperse", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "intersperse", line);
+    if (a[0].type == Value::Array) {
+      auto out = std::make_shared<std::vector<Value>>();
+      for (size_t i = 0; i < a[0].arr->size(); i++) {
+        if (i > 0) out->push_back(a[1]);
+        out->push_back((*a[0].arr)[i]);
+      }
+      return Value::array(out);
+    }
+    if (a[0].type == Value::Text) {
+      std::string sep = text(a[1]);
+      auto chars = utf8Chars(a[0].s);
+      std::string out;
+      for (size_t i = 0; i < chars.size(); i++) {
+        if (i > 0) out += sep;
+        out += chars[i];
+      }
+      return Value::text(out);
+    }
+    fail("E_TYPE", "intersperse 需要数组或文本", "intersperse needs ARRAY or TEXT", line);
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
