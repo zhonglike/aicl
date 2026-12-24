@@ -1,0 +1,4 @@
+// 0.2.7 标准库新函数：take_last / drop_last / intersperse（数组与文本通用，文本按字符计）
+PRINT take_last([1, 2, 3, 4, 5], 2), take_last("你好世界", 2)
+PRINT drop_last([1, 2, 3, 4, 5], 2), drop_last("你好世界", 3)
+PRINT intersperse([1, 2, 3], 0), intersperse("abc", "-")
