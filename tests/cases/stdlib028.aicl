@@ -1,0 +1,3 @@
+PRINT enumerate([10, 20]), enumerate("你好"), enumerate([])
+PRINT pairwise([1, 2, 3]), pairwise("abc"), pairwise([1])
+PRINT replicate(3, 7), replicate(0, "x"), replicate(2, "好")
