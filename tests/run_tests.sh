@@ -222,6 +222,11 @@ check stdlib027-take-last "[4, 5] 世界 [1]" "$AICL" run tests/cases/stdlib027.
 check stdlib027-drop-last "[1, 2, 3] 你" "$AICL" run tests/cases/stdlib027.aicl
 check stdlib027-intersperse "[1, 0, 2, 0, 3] a-b-c []" "$AICL" run tests/cases/stdlib027.aicl
 
+# --- 0.2.8 stdlib additions ---
+check stdlib028-enumerate "[[0, 10], [1, 20]] [[0, \"你\"], [1, \"好\"]] []" "$AICL" run tests/cases/stdlib028.aicl
+check stdlib028-pairwise "[[1, 2], [2, 3]] [[\"a\", \"b\"], [\"b\", \"c\"]] []" "$AICL" run tests/cases/stdlib028.aicl
+check stdlib028-replicate "[7, 7, 7] [] [\"好\", \"好\"]" "$AICL" run tests/cases/stdlib028.aicl
+
 check help-website "官网：https://zhonglike.tech/aicl/" "$AICL" help
 check help-github "GitHub 仓库：https://github.com/zhonglike/aicl" "$AICL" help
 check help-aiapi "aiapi(api地址, sk-密钥, high)" "$AICL" help
