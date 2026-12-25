@@ -1,6 +1,6 @@
 # WinGet Manifest（准备包；提交 microsoft/winget-pkgs 需所有者另行点头）
 PackageIdentifier: Zhonglike.AICL
-PackageVersion: 0.2.7
+PackageVersion: 0.2.8
 DefaultLocale: zh-CN
 ManifestType: version
 ManifestVersion: 1.6.0
