@@ -2,7 +2,7 @@
   "name": "aicl-vscode",
   "displayName": "AICL Language",
   "description": "AICL (AI-Native Universal Computing Language): .aijs and .aicl are the identical source format — same grammar, highlighting, completion and diagnostics.",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "publisher": "zhonglike",
   "engines": {
     "vscode": "^1.75.0"
