@@ -1,0 +1,4 @@
+// 0.2.8 标准库新函数：enumerate / pairwise / replicate（数组与文本通用，文本按字符计）
+PRINT enumerate(["甲", "乙", "丙"])
+PRINT pairwise([1, 2, 3, 4]), pairwise("你好世界")
+PRINT replicate(3, "好"), replicate(0, 9)
