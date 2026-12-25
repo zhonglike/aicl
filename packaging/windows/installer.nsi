@@ -1,5 +1,5 @@
 ; AICL IDE Windows installer (NSIS 3.x, Unicode)
-; Version 0.2.7 — Windows 10 x64 first; Windows 7 / 32-bit NOT VERIFIED yet.
+; Version 0.2.8 — Windows 10 x64 first; Windows 7 / 32-bit NOT VERIFIED yet.
 ; Expects prebuilt binaries in <repo>\dist\ (AICL-IDE.exe, aicl.exe).
 ; Build via build_installer.sh (makensis installer.nsi).
 
@@ -12,7 +12,7 @@ ${StrRep}
 ${UnStrRep}
 
 !define APP_NAME "AICL"
-!define APP_VERSION "0.2.7"
+!define APP_VERSION "0.2.8"
 !define PUBLISHER "zhonglike"
 !define REPO "..\.."
 !define DIST "${REPO}\dist"
@@ -25,7 +25,7 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 BrandingText "AICL — AI-Native Universal Computing Language"
 
-VIProductVersion "0.2.7.0"
+VIProductVersion "0.2.8.0"
 VIAddVersionKey "ProductName" "AICL IDE"
 VIAddVersionKey "FileVersion" "${APP_VERSION}"
 VIAddVersionKey "CompanyName" "${PUBLISHER}"
