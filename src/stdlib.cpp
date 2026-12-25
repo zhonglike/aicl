@@ -1334,6 +1334,55 @@ void installStdlib(GlobalsPtr g) {
     }
     fail("E_TYPE", "intersperse 需要数组或文本", "intersperse needs ARRAY or TEXT", line);
   });
+  // ---- 0.2.8 standard library additions ----
+  reg("enumerate", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "enumerate", line);
+    auto out = std::make_shared<std::vector<Value>>();
+    auto pushPair = [&](int64_t i, const Value& v) {
+      auto pair = std::make_shared<std::vector<Value>>();
+      pair->push_back(Value::integer(i));
+      pair->push_back(v);
+      out->push_back(Value::array(pair));
+    };
+    if (a[0].type == Value::Array) {
+      for (size_t i = 0; i < a[0].arr->size(); i++) pushPair((int64_t)i, (*a[0].arr)[i]);
+      return Value::array(out);
+    }
+    if (a[0].type == Value::Text) {
+      auto chars = utf8Chars(a[0].s);
+      for (size_t i = 0; i < chars.size(); i++) pushPair((int64_t)i, Value::text(chars[i]));
+      return Value::array(out);
+    }
+    fail("E_TYPE", "enumerate 需要数组或文本", "enumerate needs ARRAY or TEXT", line);
+  });
+  reg("pairwise", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "pairwise", line);
+    auto out = std::make_shared<std::vector<Value>>();
+    auto pushPair = [&](const Value& x, const Value& y) {
+      auto pair = std::make_shared<std::vector<Value>>();
+      pair->push_back(x);
+      pair->push_back(y);
+      out->push_back(Value::array(pair));
+    };
+    if (a[0].type == Value::Array) {
+      for (size_t i = 1; i < a[0].arr->size(); i++) pushPair((*a[0].arr)[i-1], (*a[0].arr)[i]);
+      return Value::array(out);
+    }
+    if (a[0].type == Value::Text) {
+      auto chars = utf8Chars(a[0].s);
+      for (size_t i = 1; i < chars.size(); i++) pushPair(Value::text(chars[i-1]), Value::text(chars[i]));
+      return Value::array(out);
+    }
+    fail("E_TYPE", "pairwise 需要数组或文本", "pairwise needs ARRAY or TEXT", line);
+  });
+  reg("replicate", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "replicate", line);
+    double x = num(a[0], "replicate", line);
+    if (x < 0 || x != std::floor(x) || x > 1000000)
+      fail("E_MATH", "replicate 个数须为 0 到 1000000 的整数", "replicate count must be an integer from 0 to 1000000", line);
+    auto out = std::make_shared<std::vector<Value>>((size_t)x, a[1]);
+    return Value::array(out);
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
