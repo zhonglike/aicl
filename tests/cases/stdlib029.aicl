@@ -1,0 +1,3 @@
+PRINT sliding_window([1, 2, 3, 4], 2), sliding_window("你好世界", 3), sliding_window([1], 2)
+PRINT unzip([[1, "a"], [2, "b"]]), unzip([])
+PRINT is_sorted([1, 2, 2, 5]), is_sorted([3, 1]), is_sorted("abc"), is_sorted([])
