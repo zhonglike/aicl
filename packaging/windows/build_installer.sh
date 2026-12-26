@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Build the Windows installer (NSIS) and a portable zip for AICL 0.2.8.
+# Build the Windows installer (NSIS) and a portable zip for AICL 0.2.9.
 # Prerequisites (in <repo>/dist/): AICL-IDE.exe (ide/build_ide.sh) and
 # aicl.exe (core build). Examples/docs are bundled when present.
-# Outputs: dist/AICL-Setup-0.2.8.exe and dist/AICL-0.2.8-portable.zip
+# Outputs: dist/AICL-Setup-0.2.9.exe and dist/AICL-0.2.9-portable.zip
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 DIST_DIR="$REPO_DIR/dist"
-VERSION="0.2.8"
+VERSION="0.2.9"
 
 missing=0
 for exe in AICL-IDE.exe aicl.exe; do
@@ -39,7 +39,7 @@ for f in README.md SPEC.md LICENSE; do
     [ -f "$REPO_DIR/$f" ] && cp "$REPO_DIR/$f" "$STAGE/"
 done
 cat > "$STAGE/PORTABLE-README.txt" <<'EOF'
-AICL 0.2.8 portable package
+AICL 0.2.9 portable package
 ===========================
 Run AICL-IDE.exe to open the IDE, or use aicl.exe from a terminal:
   aicl run hello.aijs      (or hello.aicl — the two formats are identical)
