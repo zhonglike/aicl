@@ -227,6 +227,11 @@ check stdlib028-enumerate "[[0, 10], [1, 20]] [[0, \"你\"], [1, \"好\"]] []" "
 check stdlib028-pairwise "[[1, 2], [2, 3]] [[\"a\", \"b\"], [\"b\", \"c\"]] []" "$AICL" run tests/cases/stdlib028.aicl
 check stdlib028-replicate "[7, 7, 7] [] [\"好\", \"好\"]" "$AICL" run tests/cases/stdlib028.aicl
 
+# --- 0.2.9 stdlib additions ---
+check stdlib029-window "[[1, 2], [2, 3], [3, 4]] [\"你好世\", \"好世界\"] []" "$AICL" run tests/cases/stdlib029.aicl
+check stdlib029-unzip "[[1, 2], [\"a\", \"b\"]] [[], []]" "$AICL" run tests/cases/stdlib029.aicl
+check stdlib029-sorted "TRUE FALSE TRUE TRUE" "$AICL" run tests/cases/stdlib029.aicl
+
 check help-website "官网：https://zhonglike.tech/aicl/" "$AICL" help
 check help-github "GitHub 仓库：https://github.com/zhonglike/aicl" "$AICL" help
 check help-aiapi "aiapi(api地址, sk-密钥, high)" "$AICL" help
