@@ -1383,6 +1383,66 @@ void installStdlib(GlobalsPtr g) {
     auto out = std::make_shared<std::vector<Value>>((size_t)x, a[1]);
     return Value::array(out);
   });
+  // ---- 0.2.9 standard library additions ----
+  reg("sliding_window", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "sliding_window", line);
+    double x = num(a[1], "sliding_window", line);
+    if (x < 1 || x != std::floor(x) || x > 1000000)
+      fail("E_MATH", "sliding_window 窗口大小须为正整数", "sliding_window size must be a positive integer", line);
+    size_t w = (size_t)x;
+    auto out = std::make_shared<std::vector<Value>>();
+    if (a[0].type == Value::Array) {
+      auto& v = *a[0].arr;
+      for (size_t i = 0; i + w <= v.size(); i++) {
+        auto win = std::make_shared<std::vector<Value>>(v.begin() + i, v.begin() + i + w);
+        out->push_back(Value::array(win));
+      }
+      return Value::array(out);
+    }
+    if (a[0].type == Value::Text) {
+      auto chars = utf8Chars(a[0].s);
+      for (size_t i = 0; i + w <= chars.size(); i++) {
+        std::string s;
+        for (size_t j = i; j < i + w; j++) s += chars[j];
+        out->push_back(Value::text(s));
+      }
+      return Value::array(out);
+    }
+    fail("E_TYPE", "sliding_window 需要数组或文本", "sliding_window needs ARRAY or TEXT", line);
+  });
+  reg("unzip", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "unzip", line);
+    if (a[0].type != Value::Array)
+      fail("E_TYPE", "unzip 需要二元数组的数组", "unzip needs an ARRAY of pairs", line);
+    auto firsts = std::make_shared<std::vector<Value>>();
+    auto seconds = std::make_shared<std::vector<Value>>();
+    for (auto& p : *a[0].arr) {
+      if (p.type != Value::Array || p.arr->size() != 2)
+        fail("E_TYPE", "unzip 每个元素须为二元数组", "unzip each element must be a pair", line);
+      firsts->push_back((*p.arr)[0]);
+      seconds->push_back((*p.arr)[1]);
+    }
+    auto out = std::make_shared<std::vector<Value>>();
+    out->push_back(Value::array(firsts));
+    out->push_back(Value::array(seconds));
+    return Value::array(out);
+  });
+  reg("is_sorted", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "is_sorted", line);
+    std::vector<Value> v;
+    if (a[0].type == Value::Array) v = *a[0].arr;
+    else if (a[0].type == Value::Text)
+      for (auto& c : utf8Chars(a[0].s)) v.push_back(Value::text(c));
+    else fail("E_TYPE", "is_sorted 需要数组或文本", "is_sorted needs ARRAY or TEXT", line);
+    for (size_t i = 1; i < v.size(); i++) {
+      if (v[i-1].isNumber() && v[i].isNumber()) {
+        if (v[i-1].asDouble() > v[i].asDouble()) return Value::boolean(false);
+      } else if (v[i-1].type == Value::Text && v[i].type == Value::Text) {
+        if (v[i-1].s > v[i].s) return Value::boolean(false);
+      } else fail("E_TYPE", "is_sorted 元素须全为数字或全为文本", "is_sorted elements must be all numbers or all text", line);
+    }
+    return Value::boolean(true);
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
