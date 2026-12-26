@@ -1,0 +1,4 @@
+// 0.2.9 标准库新函数：sliding_window / unzip / is_sorted（数组与文本通用，文本按字符计）
+PRINT sliding_window([1, 2, 3, 4], 3)
+PRINT unzip(zip([1, 2], ["甲", "乙"]))
+PRINT is_sorted([1, 3, 5]), is_sorted("cba")
