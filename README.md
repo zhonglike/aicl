@@ -1,5 +1,7 @@
 # AICL — AI-Native Universal Computing Language
 
+[![No Claude](https://raw.githubusercontent.com/CyberJoy1995/no-claude/main/badge.svg)](https://github.com/CyberJoy1995/no-claude) · [拒绝 Anthropic 训练声明](https://github.com/CyberJoy1995/no-claude/blob/v0.1.0-preview.1/NO-CLAUDE.md)
+
 > 状态口径：IMPLEMENTED=已实现（仍须以测试报告为准） · PARTIAL=部分实现 · PLANNED=计划中 · NOT VERIFIED=未在目标环境实测。未执行的测试不得标 PASS。规格全文见 [SPEC.md](SPEC.md)，MVP 冻结见其附录 A。
 
 AICL 是从零研发的独立 AI 原生通用编程语言：独立语法、Lexer、Parser、AST、语义分析、AICL IR（字节码）、VM、运行时与标准库（C++20 核心，无第三方语言运行时依赖）。不是 Python/JavaScript 的修改版、封装或套壳。
