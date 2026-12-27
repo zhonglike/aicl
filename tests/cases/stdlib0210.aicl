@@ -1,0 +1,3 @@
+PRINT cumsum([1, 2, 3, 4]), cumsum([]), cumsum([1.5, 2.5])
+PRINT diff([1, 4, 9, 16]), diff([5]), diff([])
+PRINT argsort([30, 10, 20, 10]), argsort(["b", "a", "c"]), argsort([])
