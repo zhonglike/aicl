@@ -232,6 +232,11 @@ check stdlib029-window "[[1, 2], [2, 3], [3, 4]] [\"你好世\", \"好世界\"] 
 check stdlib029-unzip "[[1, 2], [\"a\", \"b\"]] [[], []]" "$AICL" run tests/cases/stdlib029.aicl
 check stdlib029-sorted "TRUE FALSE TRUE TRUE" "$AICL" run tests/cases/stdlib029.aicl
 
+# --- 0.2.10 stdlib additions ---
+check stdlib0210-cumsum "[1, 3, 6, 10] [] [1.5, 4]" "$AICL" run tests/cases/stdlib0210.aicl
+check stdlib0210-diff "[3, 5, 7] [] []" "$AICL" run tests/cases/stdlib0210.aicl
+check stdlib0210-argsort "[1, 3, 2, 0] [1, 0, 2] []" "$AICL" run tests/cases/stdlib0210.aicl
+
 check help-website "官网：https://zhonglike.tech/aicl/" "$AICL" help
 check help-github "GitHub 仓库：https://github.com/zhonglike/aicl" "$AICL" help
 check help-aiapi "aiapi(api地址, sk-密钥, high)" "$AICL" help
