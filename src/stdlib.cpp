@@ -1443,6 +1443,50 @@ void installStdlib(GlobalsPtr g) {
     }
     return Value::boolean(true);
   });
+  // ---- 0.2.10 standard library additions ----
+  reg("cumsum", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "cumsum", line);
+    if (a[0].type != Value::Array)
+      fail("E_TYPE", "cumsum 需要数字数组", "cumsum needs an ARRAY of numbers", line);
+    auto out = std::make_shared<std::vector<Value>>();
+    double total = 0;
+    for (auto& v : *a[0].arr) {
+      total += num(v, "cumsum", line);
+      out->push_back(numResult(total));
+    }
+    return Value::array(out);
+  });
+  reg("diff", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "diff", line);
+    if (a[0].type != Value::Array)
+      fail("E_TYPE", "diff 需要数字数组", "diff needs an ARRAY of numbers", line);
+    auto out = std::make_shared<std::vector<Value>>();
+    auto& v = *a[0].arr;
+    for (size_t i = 1; i < v.size(); i++)
+      out->push_back(numResult(num(v[i], "diff", line) - num(v[i-1], "diff", line)));
+    return Value::array(out);
+  });
+  reg("argsort", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "argsort", line);
+    if (a[0].type != Value::Array)
+      fail("E_TYPE", "argsort 需要数组", "argsort needs an ARRAY", line);
+    auto& v = *a[0].arr;
+    for (size_t i = 1; i < v.size(); i++) {
+      bool bothNum = v[0].isNumber() && v[i].isNumber();
+      bool bothText = v[0].type == Value::Text && v[i].type == Value::Text;
+      if (!bothNum && !bothText)
+        fail("E_TYPE", "argsort 元素须全为数字或全为文本", "argsort elements must be all numbers or all text", line);
+    }
+    std::vector<size_t> idx(v.size());
+    for (size_t i = 0; i < v.size(); i++) idx[i] = i;
+    std::stable_sort(idx.begin(), idx.end(), [&](size_t x, size_t y) {
+      if (v[x].isNumber()) return v[x].asDouble() < v[y].asDouble();
+      return v[x].s < v[y].s;
+    });
+    auto out = std::make_shared<std::vector<Value>>();
+    for (size_t i : idx) out->push_back(Value::integer((int64_t)i));
+    return Value::array(out);
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
