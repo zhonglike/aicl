@@ -1,0 +1,4 @@
+// 0.2.10 标准库新函数：cumsum / diff / argsort
+PRINT cumsum([1, 2, 3, 4])
+PRINT diff([1, 4, 9, 16])
+PRINT argsort([30, 10, 20])
