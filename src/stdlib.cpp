@@ -1487,6 +1487,50 @@ void installStdlib(GlobalsPtr g) {
     for (size_t i : idx) out->push_back(Value::integer((int64_t)i));
     return Value::array(out);
   });
+  // ---- 0.2.11 standard library additions ----
+  reg("cumprod", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "cumprod", line);
+    if (a[0].type != Value::Array)
+      fail("E_TYPE", "cumprod 需要数字数组", "cumprod needs an ARRAY of numbers", line);
+    auto out = std::make_shared<std::vector<Value>>();
+    double total = 1;
+    for (auto& v : *a[0].arr) {
+      total *= num(v, "cumprod", line);
+      out->push_back(numResult(total));
+    }
+    return Value::array(out);
+  });
+  reg("quantile", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "quantile", line);
+    if (a[0].type != Value::Array)
+      fail("E_TYPE", "quantile 需要数字数组", "quantile needs an ARRAY of numbers", line);
+    double q = num(a[1], "quantile", line);
+    if (q < 0 || q > 1)
+      fail("E_MATH", "quantile 的 q 须在 0 到 1 之间", "quantile q must be between 0 and 1", line);
+    std::vector<double> xs;
+    for (auto& v : *a[0].arr) xs.push_back(num(v, "quantile", line));
+    if (xs.empty()) fail("E_MATH", "空数组没有分位数", "quantile of empty array", line);
+    std::sort(xs.begin(), xs.end());
+    double pos = q * (double)(xs.size() - 1);
+    size_t lo = (size_t)std::floor(pos);
+    size_t hi = (size_t)std::ceil(pos);
+    return numResult(xs[lo] + (xs[hi] - xs[lo]) * (pos - (double)lo));
+  });
+  reg("linspace", [](const Args& a, int line) {
+    needArgs(a, 3, 3, "linspace", line);
+    double start = num(a[0], "linspace", line);
+    double end = num(a[1], "linspace", line);
+    double x = num(a[2], "linspace", line);
+    if (x < 0 || x != std::floor(x) || x > 1000000)
+      fail("E_MATH", "linspace 个数须为 0 到 1000000 的整数", "linspace count must be an integer from 0 to 1000000", line);
+    size_t n = (size_t)x;
+    auto out = std::make_shared<std::vector<Value>>();
+    for (size_t i = 0; i < n; i++) {
+      double v = n == 1 ? start : start + (end - start) * (double)i / (double)(n - 1);
+      out->push_back(numResult(v));
+    }
+    return Value::array(out);
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
