@@ -1,0 +1,4 @@
+// 0.2.11 标准库新函数：cumprod / quantile / linspace
+PRINT cumprod([1, 2, 3, 4])
+PRINT quantile([1, 2, 3, 4], 0.5)
+PRINT linspace(0, 1, 5)
