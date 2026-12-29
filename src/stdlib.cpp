@@ -1531,6 +1531,59 @@ void installStdlib(GlobalsPtr g) {
     }
     return Value::array(out);
   });
+  // ---- 0.2.12 standard library additions ----
+  reg("dot", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "dot", line);
+    if (a[0].type != Value::Array || a[1].type != Value::Array)
+      fail("E_TYPE", "dot 需要两个数字数组", "dot needs two ARRAYs of numbers", line);
+    if (a[0].arr->size() != a[1].arr->size())
+      fail("E_MATH", "dot 两个数组长度须相同", "dot arrays must have the same length", line);
+    double total = 0;
+    for (size_t i = 0; i < a[0].arr->size(); i++)
+      total += num((*a[0].arr)[i], "dot", line) * num((*a[1].arr)[i], "dot", line);
+    return numResult(total);
+  });
+  reg("transpose", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "transpose", line);
+    if (a[0].type != Value::Array)
+      fail("E_TYPE", "transpose 需要数组的数组", "transpose needs an ARRAY of ARRAYs", line);
+    auto& rows = *a[0].arr;
+    size_t cols = 0;
+    for (size_t i = 0; i < rows.size(); i++) {
+      if (rows[i].type != Value::Array)
+        fail("E_TYPE", "transpose 需要数组的数组", "transpose needs an ARRAY of ARRAYs", line);
+      if (i == 0) cols = rows[i].arr->size();
+      else if (rows[i].arr->size() != cols)
+        fail("E_MATH", "transpose 各行长度须相同", "transpose rows must all have the same length", line);
+    }
+    auto out = std::make_shared<std::vector<Value>>();
+    for (size_t c = 0; c < cols; c++) {
+      auto col = std::make_shared<std::vector<Value>>();
+      for (size_t r = 0; r < rows.size(); r++) col->push_back((*rows[r].arr)[c]);
+      out->push_back(Value::array(col));
+    }
+    return Value::array(out);
+  });
+  reg("moving_average", [](const Args& a, int line) {
+    needArgs(a, 2, 2, "moving_average", line);
+    if (a[0].type != Value::Array)
+      fail("E_TYPE", "moving_average 需要数字数组", "moving_average needs an ARRAY of numbers", line);
+    double x = num(a[1], "moving_average", line);
+    if (x < 1 || x != std::floor(x))
+      fail("E_MATH", "moving_average 窗口须为正整数", "moving_average window must be a positive integer", line);
+    size_t w = (size_t)x;
+    std::vector<double> xs;
+    for (auto& v : *a[0].arr) xs.push_back(num(v, "moving_average", line));
+    auto out = std::make_shared<std::vector<Value>>();
+    if (w > xs.size()) return Value::array(out);
+    double windowSum = 0;
+    for (size_t i = 0; i < xs.size(); i++) {
+      windowSum += xs[i];
+      if (i >= w) windowSum -= xs[i - w];
+      if (i + 1 >= w) out->push_back(numResult(windowSum / (double)w));
+    }
+    return Value::array(out);
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
