@@ -242,6 +242,11 @@ check stdlib0211-cumprod "[1, 2, 6, 24] [] [2, 1, -3]" "$AICL" run tests/cases/s
 check stdlib0211-quantile "1 2.5 4" "$AICL" run tests/cases/stdlib0211.aicl
 check stdlib0211-linspace "[0, 0.25, 0.5, 0.75, 1] [2] []" "$AICL" run tests/cases/stdlib0211.aicl
 
+# --- 0.2.12 stdlib additions ---
+check stdlib0212-dot "32 0 -3" "$AICL" run tests/cases/stdlib0212.aicl
+check stdlib0212-transpose "[[1, 4], [2, 5], [3, 6]] [] [[7]]" "$AICL" run tests/cases/stdlib0212.aicl
+check stdlib0212-moving-average "[1.5, 2.5, 3.5] [] [2]" "$AICL" run tests/cases/stdlib0212.aicl
+
 check help-website "官网：https://zhonglike.tech/aicl/" "$AICL" help
 check help-github "GitHub 仓库：https://github.com/zhonglike/aicl" "$AICL" help
 check help-aiapi "aiapi(api地址, sk-密钥, high)" "$AICL" help
