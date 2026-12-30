@@ -1,0 +1,7 @@
+// 0.2.13 标准库新函数：argmin / argmax / normalize
+PRINT argmin([3, 1, 4, 1, 5])
+PRINT argmax([3, 1, 4, 1, 5])
+PRINT normalize([0, 5, 10])
+PRINT argmin([3, 1, 4, 1, 5]), argmin([7]), argmin([2.5, -1, 0])
+PRINT argmax([3, 1, 4, 1, 5]), argmax([7]), argmax([2.5, -1, 9])
+PRINT normalize([0, 5, 10]), normalize([]), normalize([3, 3, 3])
