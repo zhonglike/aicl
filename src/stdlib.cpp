@@ -1584,6 +1584,45 @@ void installStdlib(GlobalsPtr g) {
     }
     return Value::array(out);
   });
+  // ---- 0.2.13 standard library additions ----
+  reg("argmin", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "argmin", line);
+    if (a[0].type != Value::Array)
+      fail("E_TYPE", "argmin 需要数字数组", "argmin needs an ARRAY of numbers", line);
+    auto& v = *a[0].arr;
+    if (v.empty()) fail("E_MATH", "空数组没有最小值下标", "argmin of empty array", line);
+    size_t best = 0;
+    for (size_t i = 1; i < v.size(); i++)
+      if (num(v[i], "argmin", line) < num(v[best], "argmin", line)) best = i;
+    num(v[best], "argmin", line);
+    return Value::integer((int64_t)best);
+  });
+  reg("argmax", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "argmax", line);
+    if (a[0].type != Value::Array)
+      fail("E_TYPE", "argmax 需要数字数组", "argmax needs an ARRAY of numbers", line);
+    auto& v = *a[0].arr;
+    if (v.empty()) fail("E_MATH", "空数组没有最大值下标", "argmax of empty array", line);
+    size_t best = 0;
+    for (size_t i = 1; i < v.size(); i++)
+      if (num(v[i], "argmax", line) > num(v[best], "argmax", line)) best = i;
+    num(v[best], "argmax", line);
+    return Value::integer((int64_t)best);
+  });
+  reg("normalize", [](const Args& a, int line) {
+    needArgs(a, 1, 1, "normalize", line);
+    if (a[0].type != Value::Array)
+      fail("E_TYPE", "normalize 需要数字数组", "normalize needs an ARRAY of numbers", line);
+    std::vector<double> xs;
+    for (auto& v : *a[0].arr) xs.push_back(num(v, "normalize", line));
+    auto out = std::make_shared<std::vector<Value>>();
+    if (xs.empty()) return Value::array(out);
+    double lo = *std::min_element(xs.begin(), xs.end());
+    double hi = *std::max_element(xs.begin(), xs.end());
+    for (double x : xs)
+      out->push_back(numResult(hi == lo ? 0.0 : (x - lo) / (hi - lo)));
+    return Value::array(out);
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
