@@ -247,6 +247,11 @@ check stdlib0212-dot "32 0 -3" "$AICL" run tests/cases/stdlib0212.aicl
 check stdlib0212-transpose "[[1, 4], [2, 5], [3, 6]] [] [[7]]" "$AICL" run tests/cases/stdlib0212.aicl
 check stdlib0212-moving-average "[1.5, 2.5, 3.5] [] [2]" "$AICL" run tests/cases/stdlib0212.aicl
 
+# --- 0.2.13 stdlib additions ---
+check stdlib0213-argmin "1 0 1" "$AICL" run tests/cases/stdlib0213.aicl
+check stdlib0213-argmax "4 0 2" "$AICL" run tests/cases/stdlib0213.aicl
+check stdlib0213-normalize "[0, 0.5, 1] [] [0, 0, 0]" "$AICL" run tests/cases/stdlib0213.aicl
+
 check help-website "官网：https://zhonglike.tech/aicl/" "$AICL" help
 check help-github "GitHub 仓库：https://github.com/zhonglike/aicl" "$AICL" help
 check help-aiapi "aiapi(api地址, sk-密钥, high)" "$AICL" help
