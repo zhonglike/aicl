@@ -1,0 +1,4 @@
+// 0.2.14 标准库新函数：geometric_mean / harmonic_mean / rms
+PRINT geometric_mean([1, 4])
+PRINT harmonic_mean([2, 2])
+PRINT rms([3, 4])
