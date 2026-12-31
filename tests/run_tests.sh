@@ -252,6 +252,11 @@ check stdlib0213-argmin "1 0 1" "$AICL" run tests/cases/stdlib0213.aicl
 check stdlib0213-argmax "4 0 2" "$AICL" run tests/cases/stdlib0213.aicl
 check stdlib0213-normalize "[0, 0.5, 1] [] [0, 0, 0]" "$AICL" run tests/cases/stdlib0213.aicl
 
+# --- 0.2.14 stdlib additions ---
+check stdlib0214-geometric-mean "2.0 4.0 5" "$AICL" run tests/cases/stdlib0214.aicl
+check stdlib0214-harmonic-mean "2.0 3.0 4.0" "$AICL" run tests/cases/stdlib0214.aicl
+check stdlib0214-rms "5.0 0.0 3.0" "$AICL" run tests/cases/stdlib0214.aicl
+
 check help-website "官网：https://zhonglike.tech/aicl/" "$AICL" help
 check help-github "GitHub 仓库：https://github.com/zhonglike/aicl" "$AICL" help
 check help-aiapi "aiapi(api地址, sk-密钥, high)" "$AICL" help
