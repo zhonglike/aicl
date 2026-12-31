@@ -23,11 +23,11 @@ aicl run hello.aicl
 详见 [GETTING_STARTED.md](GETTING_STARTED.md)，系统学习见 [《AICL 入门到精通》](docs/TUTORIAL.md)（[在线预览](https://zhonglike.tech/aicl/tutorial.html)）。
 
 ## 下载与安装
-- Windows：[GitHub Releases](https://github.com/zhonglike/aicl/releases/latest) 下载 `AICL-Setup-0.2.13.exe`（用户级安装，免管理员）或便携 zip；VS Code 扩展 `aicl-vscode.vsix` 同页下载。
+- Windows：[GitHub Releases](https://github.com/zhonglike/aicl/releases/latest) 下载 `AICL-Setup-0.2.14.exe`（用户级安装，免管理员）或便携 zip；VS Code 扩展 `aicl-vscode.vsix` 同页下载。
 - npm：`npm install -g @zhonglike/aicl`（含 Windows x64 / Linux x64 原生二进制）。
 - 官网：[zhonglike.tech/aicl](https://zhonglike.tech/aicl/)
 
-## 能力概览（0.2.13，2026-12-30）
+## 能力概览（0.2.14，2026-12-31）
 - 原生编程：PRINT/INT/FLOAT/TEXT/BOOL、变量常量数组对象、IF/ELSE/循环、FUNCTION/RETURN、MODULE/IMPORT/EXPORT、TRY/CATCH、文件读写、并行、自定义函数与运算符、自定义模块。
 - 自然语言：中英文关键字等价、自然句式（计算/求值/calculate）、中文数字与加减乘除、公式直输行 `= ...`、中英文错误（`--lang zh|en`）。
 - AI 三后端：API（用户 Key/自定义地址/模型名）、LOCAL_O（本地模型服务）、LOCAL_L（独立本地推理后端适配）；强度 LOW/MEDIUM/HIGH/ULTRA/MAX，**默认 HIGH**；指令 THINK/ASK/SOLVE/PROVE/VERIFY/OPTIMIZE/DISCOVER/BREAKTHROUGH。AI 结果恒标「AI 推测·未验证」，不宣称突破物理算力/模型/服务商/硬件限制。
@@ -45,6 +45,7 @@ aicl run hello.aicl
 - 标准库 0.2.11 新增：`cumprod`（数字数组前缀积）、`quantile`（分位数，线性插值）、`linspace`（等距数列，含两端）。
 - 标准库 0.2.12 新增：`dot`（两数字数组点积）、`transpose`（数组的数组转置）、`moving_average`（滑动窗口平均）。
 - 标准库 0.2.13 新增：`argmin`（最小值下标，并列取先出现者）、`argmax`（最大值下标，并列取先出现者）、`normalize`（最小-最大归一化到 0–1，常量数组全为 0）。
+- 标准库 0.2.14 新增：`geometric_mean`（几何平均，元素须为正数）、`harmonic_mean`（调和平均，元素须为正数）、`rms`（均方根）。
 - 工具链：编译器+运行时 CLI、字节码 `.aicb`、独立 EXE 打包、Windows IDE（原生 Win32）、VS Code 扩展 VSIX（官网直供，不依赖 Marketplace）。
 
 ## 平台与发布状态（诚实标注）
