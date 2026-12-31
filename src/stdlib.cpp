@@ -1623,6 +1623,37 @@ void installStdlib(GlobalsPtr g) {
       out->push_back(numResult(hi == lo ? 0.0 : (x - lo) / (hi - lo)));
     return Value::array(out);
   });
+  // ---- 0.2.14 standard library additions ----
+  reg("geometric_mean", [numArray](const Args& a, int line) {
+    needArgs(a, 1, 1, "geometric_mean", line);
+    auto xs = numArray(a[0], "geometric_mean", line);
+    if (xs.empty()) fail("E_MATH", "空数组没有几何平均", "geometric_mean of empty array", line);
+    double s = 0;
+    for (double x : xs) {
+      if (x <= 0) fail("E_MATH", "几何平均要求元素为正数", "geometric_mean needs positive numbers", line);
+      s += std::log(x);
+    }
+    return Value::real(std::exp(s / (double)xs.size()));
+  });
+  reg("harmonic_mean", [numArray](const Args& a, int line) {
+    needArgs(a, 1, 1, "harmonic_mean", line);
+    auto xs = numArray(a[0], "harmonic_mean", line);
+    if (xs.empty()) fail("E_MATH", "空数组没有调和平均", "harmonic_mean of empty array", line);
+    double s = 0;
+    for (double x : xs) {
+      if (x <= 0) fail("E_MATH", "调和平均要求元素为正数", "harmonic_mean needs positive numbers", line);
+      s += 1.0 / x;
+    }
+    return Value::real((double)xs.size() / s);
+  });
+  reg("rms", [numArray](const Args& a, int line) {
+    needArgs(a, 1, 1, "rms", line);
+    auto xs = numArray(a[0], "rms", line);
+    if (xs.empty()) fail("E_MATH", "空数组没有均方根", "rms of empty array", line);
+    double s = 0;
+    for (double x : xs) s += x * x;
+    return Value::real(std::sqrt(s / (double)xs.size()));
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
