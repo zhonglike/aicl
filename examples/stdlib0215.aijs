@@ -1,0 +1,4 @@
+// 0.2.15 标准库新函数：covariance / correlation / weighted_mean
+PRINT covariance([1, 2, 3], [2, 4, 6])
+PRINT correlation([1, 2, 3], [2, 4, 6])
+PRINT weighted_mean([10, 20], [1, 3])
