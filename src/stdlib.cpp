@@ -1654,6 +1654,52 @@ void installStdlib(GlobalsPtr g) {
     for (double x : xs) s += x * x;
     return Value::real(std::sqrt(s / (double)xs.size()));
   });
+  // ---- 0.2.15 standard library additions ----
+  reg("covariance", [numArray](const Args& a, int line) {
+    needArgs(a, 2, 2, "covariance", line);
+    auto xs = numArray(a[0], "covariance", line);
+    auto ys = numArray(a[1], "covariance", line);
+    if (xs.size() != ys.size())
+      fail("E_MATH", "covariance 两数组长度须相同", "covariance needs equal lengths", line);
+    if (xs.empty()) fail("E_MATH", "空数组没有协方差", "covariance of empty arrays", line);
+    double mx = 0, my = 0;
+    for (size_t i = 0; i < xs.size(); i++) { mx += xs[i]; my += ys[i]; }
+    mx /= (double)xs.size(); my /= (double)ys.size();
+    double s = 0;
+    for (size_t i = 0; i < xs.size(); i++) s += (xs[i] - mx) * (ys[i] - my);
+    return Value::real(s / (double)xs.size());
+  });
+  reg("correlation", [numArray](const Args& a, int line) {
+    needArgs(a, 2, 2, "correlation", line);
+    auto xs = numArray(a[0], "correlation", line);
+    auto ys = numArray(a[1], "correlation", line);
+    if (xs.size() != ys.size())
+      fail("E_MATH", "correlation 两数组长度须相同", "correlation needs equal lengths", line);
+    if (xs.empty()) fail("E_MATH", "空数组没有相关系数", "correlation of empty arrays", line);
+    double mx = 0, my = 0;
+    for (size_t i = 0; i < xs.size(); i++) { mx += xs[i]; my += ys[i]; }
+    mx /= (double)xs.size(); my /= (double)ys.size();
+    double sxy = 0, sxx = 0, syy = 0;
+    for (size_t i = 0; i < xs.size(); i++) {
+      double dx = xs[i] - mx, dy = ys[i] - my;
+      sxy += dx * dy; sxx += dx * dx; syy += dy * dy;
+    }
+    if (sxx == 0 || syy == 0)
+      fail("E_MATH", "常量数组没有相关系数", "correlation undefined for constant array", line);
+    return Value::real(sxy / std::sqrt(sxx * syy));
+  });
+  reg("weighted_mean", [numArray](const Args& a, int line) {
+    needArgs(a, 2, 2, "weighted_mean", line);
+    auto xs = numArray(a[0], "weighted_mean", line);
+    auto ws = numArray(a[1], "weighted_mean", line);
+    if (xs.size() != ws.size())
+      fail("E_MATH", "weighted_mean 两数组长度须相同", "weighted_mean needs equal lengths", line);
+    if (xs.empty()) fail("E_MATH", "空数组没有加权平均", "weighted_mean of empty arrays", line);
+    double sw = 0, s = 0;
+    for (size_t i = 0; i < xs.size(); i++) { sw += ws[i]; s += xs[i] * ws[i]; }
+    if (sw == 0) fail("E_MATH", "权重和不能为 0", "weighted_mean weights sum to zero", line);
+    return Value::real(s / sw);
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
