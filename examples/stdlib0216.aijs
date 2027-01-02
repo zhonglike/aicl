@@ -1,0 +1,4 @@
+// 0.2.16 标准库新函数：iqr / mad / trimmed_mean
+PRINT iqr([1, 2, 3, 4])
+PRINT mad([1, 2, 3])
+PRINT trimmed_mean([1, 2, 3, 4, 100], 0.2)
