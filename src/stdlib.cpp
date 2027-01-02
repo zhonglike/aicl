@@ -1700,6 +1700,46 @@ void installStdlib(GlobalsPtr g) {
     if (sw == 0) fail("E_MATH", "权重和不能为 0", "weighted_mean weights sum to zero", line);
     return Value::real(s / sw);
   });
+  // ---- 0.2.16 standard library additions ----
+  reg("iqr", [numArray](const Args& a, int line) {
+    needArgs(a, 1, 1, "iqr", line);
+    auto xs = numArray(a[0], "iqr", line);
+    if (xs.empty()) fail("E_MATH", "空数组没有四分位距", "iqr of empty array", line);
+    std::sort(xs.begin(), xs.end());
+    auto quantileAt = [&xs](double q) {
+      double pos = q * (double)(xs.size() - 1);
+      size_t lo = (size_t)std::floor(pos);
+      size_t hi = (size_t)std::ceil(pos);
+      return xs[lo] + (xs[hi] - xs[lo]) * (pos - (double)lo);
+    };
+    return Value::real(quantileAt(0.75) - quantileAt(0.25));
+  });
+  reg("mad", [numArray](const Args& a, int line) {
+    needArgs(a, 1, 1, "mad", line);
+    auto xs = numArray(a[0], "mad", line);
+    if (xs.empty()) fail("E_MATH", "空数组没有中位数绝对偏差", "mad of empty array", line);
+    auto sorted = xs;
+    std::sort(sorted.begin(), sorted.end());
+    size_t n = sorted.size();
+    double med = n % 2 ? sorted[n / 2] : (sorted[n / 2 - 1] + sorted[n / 2]) / 2;
+    std::vector<double> dev;
+    for (double x : xs) dev.push_back(std::fabs(x - med));
+    std::sort(dev.begin(), dev.end());
+    return Value::real(n % 2 ? dev[n / 2] : (dev[n / 2 - 1] + dev[n / 2]) / 2);
+  });
+  reg("trimmed_mean", [numArray](const Args& a, int line) {
+    needArgs(a, 2, 2, "trimmed_mean", line);
+    auto xs = numArray(a[0], "trimmed_mean", line);
+    double frac = num(a[1], "trimmed_mean", line);
+    if (xs.empty()) fail("E_MATH", "空数组没有截尾平均", "trimmed_mean of empty array", line);
+    if (frac < 0 || frac >= 0.5)
+      fail("E_MATH", "截尾比例须在 0 到 0.5 之间（不含 0.5）", "trimmed_mean fraction must be in [0, 0.5)", line);
+    std::sort(xs.begin(), xs.end());
+    size_t k = (size_t)std::floor(frac * (double)xs.size());
+    double s = 0;
+    for (size_t i = k; i + k < xs.size(); i++) s += xs[i];
+    return Value::real(s / (double)(xs.size() - 2 * k));
+  });
   reg("ai_generate", [](const Args& a, int line) {
     needArgs(a, 1, 1, "ai_generate", line);
     return aiInstruction("GENERATE", text(a[0]), "", "", line);
