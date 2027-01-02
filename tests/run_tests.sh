@@ -262,6 +262,11 @@ check stdlib0215-covariance "1.333333333 -0.25 0.0" "$AICL" run tests/cases/stdl
 check stdlib0215-correlation "1.0 -1.0 1.0" "$AICL" run tests/cases/stdlib0215.aicl
 check stdlib0215-weighted-mean "17.5 5.0 5.0" "$AICL" run tests/cases/stdlib0215.aicl
 
+# --- 0.2.16 stdlib additions ---
+check stdlib0216-iqr "1.5 0.0 1.0" "$AICL" run tests/cases/stdlib0216.aicl
+check stdlib0216-mad "1.0 0.0 0.0" "$AICL" run tests/cases/stdlib0216.aicl
+check stdlib0216-trimmed-mean "3.0 2.0 5.0" "$AICL" run tests/cases/stdlib0216.aicl
+
 check help-website "官网：https://zhonglike.tech/aicl/" "$AICL" help
 check help-github "GitHub 仓库：https://github.com/zhonglike/aicl" "$AICL" help
 check help-aiapi "aiapi(api地址, sk-密钥, high)" "$AICL" help
