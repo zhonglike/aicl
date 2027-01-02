@@ -1,0 +1,3 @@
+PRINT iqr([1, 2, 3, 4]), iqr([5]), iqr([1, 3])
+PRINT mad([1, 2, 3]), mad([1, 1, 1]), mad([10])
+PRINT trimmed_mean([1, 2, 3, 4, 100], 0.2), trimmed_mean([1, 2, 3], 0), trimmed_mean([0, 10], 0.4)
